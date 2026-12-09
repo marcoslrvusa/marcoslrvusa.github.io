@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Central de Entregas · Portfólio Operacional Peretto & Co</title>
+<meta name="description" content="Portfólio operacional: 92 entregas publicadas, 119 URLs, 29 clientes e frentes. Auditorias, relatórios, hubs e propostas com busca, filtros e links verificados.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Central de Entregas · Portfólio Operacional Peretto & Co">
+<meta property="og:description" content="92 entregas publicadas · 119 URLs · 29 clientes e frentes. Operação auditável, links verificados.">
+<meta property="og:url" content="https://marcoslrvusa.github.io/v4perettoco/">
+<meta property="og:image" content="https://marcoslrvusa.github.io/v4perettoco/assets/images/foto-marcos-perettoco.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Central de Entregas · Portfólio Operacional Peretto & Co">
+<meta name="twitter:description" content="92 entregas publicadas · 119 URLs · 29 clientes e frentes.">
+<meta name="twitter:image" content="https://marcoslrvusa.github.io/v4perettoco/assets/images/foto-marcos-perettoco.jpg">
+<meta name="theme-color" content="#F5F0E6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="logo-peretto-red.png">
+<style>
+:root{
+  --paper:#F5F0E6; --paper-2:#EFE7D8; --card:#FFFCF5; --card-2:#FAF5EA;
+  --ink:#1B1611; --ink-soft:#4B4238; --muted:#8D8272; --faint:#B5A996;
+  --line:#E2D8C6; --line-strong:#D3C6AE;
+  --red:#E50914; --red-deep:#B20710; --red-soft:#FCE9E9; --red-800:#80050B;
+  --green:#3E7C4F; --green-soft:#E3F0E4;
+  --amber:#B97A16; --amber-soft:#F6EBD7;
+  --shadow:0 1px 2px rgba(27,22,17,.05),0 8px 24px -12px rgba(27,22,17,.18);
+  --shadow-lg:0 24px 60px -20px rgba(27,22,17,.38);
+  --g-red:rgba(229,9,20,.18); --g-red-tint:rgba(229,9,20,.08);
+  --f-d:"Montserrat",sans-serif; --f-b:"Montserrat",sans-serif; --f-m:"Montserrat",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--f-b);font-weight:500;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;display:flex;min-height:100vh;font-variant-numeric:tabular-nums}
+/* ===== TOPBAR ===== */
+.topbar{position:fixed;top:0;left:292px;right:0;height:62px;z-index:100;background:rgba(245,240,230,.82);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--line-strong);display:flex;align-items:center;gap:12px;padding:0 32px}
+.topbar h1{font-size:14px;font-weight:800;letter-spacing:-.2px;white-space:nowrap}
+.topbar .sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .spacer{flex:1}
+.ver-badge{font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#fff;background:var(--red);padding:5px 13px;border-radius:20px;white-space:nowrap}
+.menu-btn{display:none;background:var(--card);border:1.5px solid var(--line-strong);color:var(--ink);border-radius:10px;padding:6px 11px;font-size:15px;cursor:pointer}
+/* ===== SIDEBAR ===== */
+.sidebar{position:fixed;top:0;left:0;bottom:0;width:292px;background:var(--paper-2);border-right:1px solid var(--line-strong);z-index:200;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(180,160,130,.35) transparent}
+.sb-logo{padding:22px 20px 18px;border-bottom:1px solid var(--line-strong);display:flex;gap:12px;align-items:center}
+.sb-logo img{width:100px;height:auto;flex-shrink:0}
+.sb-logo .n{font-size:13px;font-weight:800;line-height:1.3}
+.sb-logo .s{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;margin-top:2px}
+.sb-nav{flex:1;padding:10px 0 18px}
+.sb-nav ul{list-style:none}
+.sb-sec{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);font-weight:700;padding:14px 20px 8px}
+.sb-link{display:block;padding:7px 20px;font-size:12.5px;font-weight:500;color:var(--ink-soft);text-decoration:none;border-left:3px solid transparent;cursor:pointer;line-height:1.45}
+.sb-link:hover{background:var(--red-soft);color:var(--red-deep);border-left-color:var(--red)}
+.sb-link.active{color:var(--red-deep);border-left-color:var(--red);background:var(--red-soft)}
+.sb-link .n{float:right;font-size:10.5px;font-weight:800;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 8px}
+.sb-foot{padding:14px 20px;border-top:1px solid var(--line-strong);font-size:11px;color:var(--muted);line-height:1.6}
+.sb-foot code{font-size:10px;background:var(--card);padding:1px 6px;border-radius:4px;color:var(--red-deep);border:1px solid var(--line)}
+/* ===== MAIN ===== */
+.main{margin-left:292px;margin-top:62px;flex:1;min-width:0}
+.wrap{max-width:1040px;margin:0 auto;padding:36px 48px 90px}
+/* ===== HERO ===== */
+.hero{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:30px 34px;margin-bottom:26px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--red),#ff5a5a)}
+.kicker{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red-deep);background:var(--red-soft);border:1px solid #f3c2c2;border-radius:20px;padding:5px 14px;margin-bottom:14px}
+.hero h2{font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.5px;line-height:1.2;margin-bottom:10px}
+.hero h2 em{font-style:normal;color:var(--red)}
+.hero p{font-size:13.5px;color:var(--muted);max-width:760px}
+.hero-person{display:flex;gap:14px;align-items:center;margin:18px 0 4px}
+.hero-person img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid var(--red);background:var(--paper-2)}
+.hero-person .n{font-size:14px;font-weight:800}
+.hero-person .s{font-size:11.5px;color:var(--muted);font-weight:600}
+/* ===== KPI BIG NUMBERS ===== */
+.rkpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:20px 0 22px}
+.rkpi{position:relative;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px 22px 18px;box-shadow:0 1px 2px rgba(27,22,17,.04),0 12px 32px -18px rgba(27,22,17,.22);overflow:hidden;transition:transform .22s,box-shadow .22s}
+.rkpi:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(27,22,17,.05),0 20px 44px -18px rgba(27,22,17,.28)}
+.rkpi::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--red),transparent)}
+.rkpi .rkpi-ic{position:absolute;top:14px;right:16px;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--paper-2);border:1px solid var(--line);color:var(--faint);font-size:14px;font-weight:800}
+.rkpi-val{font-size:38px;font-weight:900;color:var(--ink);line-height:1.05}
+.rkpi-val.red{color:var(--red)}
+.rkpi-lbl{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.rkpi-sub{font-size:10.5px;color:var(--faint);margin-top:2px}
+/* ===== BUTTONS ===== */
+.btn{border:none;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;font-family:var(--f-b);padding:13px 20px;border-radius:12px;transition:all .2s;white-space:nowrap;cursor:pointer;text-decoration:none}
+.btn.red{background:var(--red);color:#fff}
+.btn.red:hover{background:var(--red-deep)}
+.btn.ghost{background:transparent;border:1.5px solid var(--line-strong);color:var(--ink-soft)}
+.btn.ghost:hover{border-color:var(--red);color:var(--red-deep)}
+.btn.sm{font-size:12px;padding:8px 13px;border-radius:9px}
+.btn.go{background:var(--red-soft);color:var(--red-deep);border:1px solid #f3c2c2}
+.btn.go:hover{background:var(--red);color:#fff}
+.btn.sm{font-size:12px;padding:8px 13px;border-radius:9px}
+.btn.go{background:var(--red-soft);color:var(--red-deep);border:1px solid #f3c2c2}
+.btn.go:hover{background:var(--red);color:#fff}
+/* ===== SECTIONS ===== */
+section.block{margin-bottom:30px;scroll-margin-top:76px}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.sec-num{flex-shrink:0;min-width:36px;height:36px;border-radius:9px;background:var(--red);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;padding:0 10px}
+.sec-head h2{font-size:19px;font-weight:800;letter-spacing:-.4px}
+.sec-sub{font-size:12.5px;color:var(--muted);margin:2px 0 16px 48px;max-width:820px}
+h3{font-size:15px;font-weight:700;margin:22px 0 10px}
+p{margin-bottom:10px}
+code{font-size:11.5px;background:var(--card-2);padding:2px 7px;border-radius:4px;color:var(--red-deep);border:1px solid var(--line)}
+ul.tight,ol.tight{margin:8px 0 12px 22px}
+ul.tight li,ol.tight li{margin-bottom:5px}
+li::marker{color:var(--red)}
+/* ===== FEAT CARDS ===== */
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px;cursor:pointer;transition:all .22s;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:8px}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.feat-card .kicker-sm{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--red-deep)}
+.feat-card .name{font-weight:800;font-size:14px;line-height:1.45}
+.feat-card .name a{color:var(--ink);text-decoration:none}
+.feat-card .name a:hover{color:var(--red-deep)}
+.feat-card .desc{font-size:12px;color:var(--muted);line-height:1.55;flex:1}
+.feat-card .meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.meta-tag{font-size:10px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--paper-2);color:var(--ink-soft);border:1px solid var(--line)}
+.meta-tag.hot{background:var(--red);color:#fff;border-color:var(--red-deep)}
+/* ===== CALLOUT ===== */
+.callout{padding:12px 16px;border-radius:8px;margin:12px 0;font-size:13px;border-left:3px solid}
+.callout.good{background:var(--green-soft);border-color:var(--green)}
+.callout.warn{background:var(--amber-soft);border-color:var(--amber)}
+/* ===== TOOLBAR ===== */
+.toolbar{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.tb-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tb-row input[type=text]{font-family:inherit;border:1.5px solid var(--line-strong);border-radius:10px;background:var(--card);color:var(--ink);font-size:13px;padding:9px 12px 9px 34px;flex:2;min-width:200px;background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="%238D8272" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>');background-repeat:no-repeat;background-position:11px center;outline:none}
+.tb-row input[type=text]:focus{border-color:var(--red)}
+.tb-row select{border:1.5px solid var(--line-strong);border-radius:10px;padding:8px 12px;font-size:12.5px;background:var(--card);color:var(--ink);outline:none;font-family:inherit;cursor:pointer;max-width:220px}
+.tb-row select:focus{border-color:var(--red)}
+.tb-status{font-size:12px;color:var(--muted);margin-top:9px}
+.tb-status strong{color:var(--ink)}
+/* ===== TABLES ===== */
+.tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow)}
+table.grid{width:100%;border-collapse:collapse;font-size:12.5px;min-width:880px}
+table.grid thead th{text-align:left;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding:11px 13px;border-bottom:1px solid var(--line);background:var(--card-2);white-space:nowrap}
+table.grid td{padding:9px 13px;border-bottom:1px solid var(--line);vertical-align:top;background:var(--card)}
+table.grid tr:last-child td{border-bottom:none}
+table.grid tbody tr.data:hover td{background:var(--red-soft)}
+td.id{font-size:11px;color:var(--muted);white-space:nowrap;font-weight:700}
+td.main .tt{font-weight:700}
+td.main .tt a{color:var(--ink);text-decoration:none}
+td.main .tt a:hover{color:var(--red-deep)}
+td.main .cc{font-size:11px;color:var(--muted)}
+td.main .pp{font-size:10.5px;color:var(--faint);margin-top:3px;word-break:break-all}
+td.main .pp a{color:var(--faint);text-decoration:none}
+td.main .pp a:hover{color:var(--red-deep)}
+tr.child td{background:var(--card-2)}
+tr.child td.main{padding-left:32px}
+tr.grp td{background:var(--paper-2);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+tr.grp td .cnt{color:var(--muted);font-weight:600;text-transform:none;letter-spacing:0}
+.gcopy{margin-left:10px;font-size:10px;font-weight:800;text-transform:uppercase;background:var(--card);border:1px solid var(--line-strong);border-radius:6px;padding:4px 10px;cursor:pointer;color:var(--ink-soft)}
+.gcopy:hover{color:var(--red-deep);border-color:var(--red)}
+.st{font-weight:800;font-size:11px;white-space:nowrap}
+.st-ok{color:var(--green)}
+.st-warn{color:var(--amber)}
+.st-off{color:var(--faint)}
+td.acts{white-space:nowrap}
+.toggle-link{font-size:11px;font-weight:700;color:var(--red-deep);cursor:pointer;background:none;border:none;font-family:inherit;padding:0;margin-top:5px}
+.toggle-link:hover{text-decoration:underline}
+table.mini{width:100%;border-collapse:collapse;font-size:12px;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+table.mini th{text-align:left;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding:10px 12px;border-bottom:1px solid var(--line);background:var(--card-2)}
+table.mini td{padding:8px 12px;border-bottom:1px solid var(--line)}
+table.mini tr:last-child td{border-bottom:none}
+table.mini td.n{text-align:right;font-weight:800}
+.split{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin-top:14px}
+.split h3{font-size:14px}
+.empty{display:none;padding:40px 20px;text-align:center;font-size:13px;color:var(--muted);background:var(--card);border:1px dashed var(--line-strong);border-radius:8px}
+.empty.show{display:block}
+.footer{border-top:1px solid var(--line-strong);margin-top:26px;padding-top:18px;font-size:11.5px;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.footer img{height:24px}
+.footer .r{margin-left:auto;font-size:10.5px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--ink);color:#fff;font-size:12px;font-weight:600;padding:11px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:all .25s;z-index:999;max-width:90vw;word-break:break-all}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:1100px){.split{grid-template-columns:1fr}}
+@media(max-width:900px){
+  .sidebar{transform:translateX(-100%);transition:transform .25s;box-shadow:var(--shadow-lg)}
+  .sidebar.open{transform:translateX(0)}
+  .topbar{left:0;padding:0 14px}
+  .topbar .sub{display:none}
+  .menu-btn{display:block}
+  .main{margin-left:0}
+  .wrap{padding:22px 16px 70px}
+  .sec-sub{margin-left:0}
+  .rkpi-val{font-size:32px}
+}
+html.gated body{visibility:hidden}
+</style>
+<script src="gate.js"></script>
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
+  <h1>Central de Entregas</h1>
+  <span class="sub">Portfólio operacional · Peretto &amp; Co</span>
+  <div class="spacer"></div>
+  <span class="ver-badge">Out 2026</span>
+</header>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sb-logo">
+    <img src="logo-peretto-red.png" alt="Peretto &amp; Co.">
+  </div>
+  <nav class="sb-nav"><ul id="sideNav">
+    <li class="sb-sec">Leitura</li>
+    <li><a class="sb-link" href="#visao">Visão geral</a></li>
+    <li><a class="sb-link" href="#destaques">Destaques recentes</a></li>
+    <li><a class="sb-link" href="#como-usar">Como usar</a></li>
+    <li><a class="sb-link" href="#catalogo">Catálogo completo</a></li>
+    <li class="sb-sec">Categorias</li>
+  </ul></nav>
+  <div class="sb-foot">Base pública:<br><code>marcoslrvusa.github.io/v4perettoco/</code></div>
+</aside>
+
+<div class="main"><div class="wrap">
+
+  <div class="hero" id="visao">
+    <span class="kicker">Portfólio operacional · base pública</span>
+    <h2>Cada entrega publicada, <em>localizável em segundos</em></h2>
+    <p>Eu publico aqui todo material que produzo na operação: auditorias, relatórios, hubs, propostas e apresentações. Cada item tem data, situação e endereço verificável. Quem chega por curiosidade começa pelos destaques. Quem procura algo específico usa a busca do catálogo.</p>
+    <div class="hero-person">
+      <img src="assets/images/foto-marcos-perettoco.jpg" alt="Marcos Luciano">
+      <div><div class="n">Marcos Luciano</div><div class="s">AI Engineering | SEO Specialist · V4 Company</div></div>
+    </div>
+    <div class="rkpis">
+      <div class="rkpi"><div class="rkpi-ic">≡</div><div class="rkpi-val red" id="pEntregas">92</div><div class="rkpi-lbl">Entregas publicadas</div><div class="rkpi-sub">itens no catálogo</div></div>
+      <div class="rkpi"><div class="rkpi-ic">⌁</div><div class="rkpi-val" id="pUrls">119</div><div class="rkpi-lbl">URLs no catálogo</div><div class="rkpi-sub">inclui vinculadas</div></div>
+      <div class="rkpi"><div class="rkpi-ic">◉</div><div class="rkpi-val" id="pClients">29</div><div class="rkpi-lbl">Clientes e frentes</div><div class="rkpi-sub">cobertura do portfólio</div></div>
+      <div class="rkpi"><div class="rkpi-ic">✦</div><div class="rkpi-val">74</div><div class="rkpi-lbl">Skills no hub</div><div class="rkpi-sub">ecossistema de agentes</div></div>
+    </div>
+    <div>
+      <button class="btn red" id="btnShare">Compartilhar portfólio</button>
+      <button class="btn ghost" id="btnGoCsv">Exportar CSV</button>
+    </div>
+  </div>
+
+  <section class="block" id="destaques">
+    <div class="sec-head"><div class="sec-num">01</div><h2>Destaques recentes</h2></div>
+    <p class="sec-sub">As entregas mais novas do portfólio, na ordem em que entraram. Ponto de partida para quem chega agora.</p>
+    <div class="feat-grid" id="featGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px"></div>
+  </section>
+
+  <section class="block" id="como-usar">
+    <div class="sec-head"><div class="sec-num">02</div><h2>Como usar este portal</h2></div>
+    <p class="sec-sub">Cinco passos cobrem tudo que dá para fazer no catálogo.</p>
+    <div class="card">
+      <ol class="tight">
+        <li><strong>Busque</strong> por título, cliente, categoria ou parte do endereço.</li>
+        <li><strong>Filtre</strong> por cliente, categoria, tipo ou situação.</li>
+        <li><strong>Abra</strong> a entrega em nova aba para conferir o material.</li>
+        <li><strong>Copie</strong> o link publicado para enviar a quem precisa.</li>
+        <li><strong>Exporte</strong> o recorte filtrado em CSV quando precisar da lista.</li>
+      </ol>
+      <p style="margin-top:10px"><code>Atual</code> é o material vigente. <code>Legado parcial</code> é espelho ou versão superada. <code>Legado</code> está descontinuado e fica só para referência.</p>
+    </div>
+  </section>
+
+  <section class="block" id="catalogo">
+    <div class="sec-head"><div class="sec-num">03</div><h2>Catálogo completo</h2></div>
+    <p class="sec-sub">Todas as entregas publicadas, organizadas por categoria, cliente e tipo, com busca, filtros e ordenação.</p>
+    <div class="toolbar">
+      <div class="tb-row">
+        <input type="text" id="q" placeholder="Buscar por título, cliente, categoria ou caminho…">
+        <select id="fClient"><option value="">Todos os clientes</option></select>
+        <select id="fCat"><option value="">Todas as categorias</option></select>
+        <select id="fType">
+          <option value="">Todos os tipos</option>
+          <option value="hub">Hub / Sistema</option>
+          <option value="auditoria">Auditoria</option>
+          <option value="relatorio">Relatório</option>
+          <option value="trafego">Tráfego pago</option>
+          <option value="conteudo">Conteúdo</option>
+          <option value="automacao">Automação / IA</option>
+          <option value="site">Site / Template</option>
+          <option value="estrategia">Estratégia</option>
+        </select>
+        <select id="fStatus">
+          <option value="">Todas as situações</option>
+          <option value="atual">Atuais</option>
+          <option value="parcial">Legado parcial</option>
+          <option value="legado">Legado total</option>
+        </select>
+        <select id="fSort">
+          <option value="cat">Ordenar: Categoria</option>
+          <option value="date">Ordenar: Mais recentes</option>
+          <option value="title">Ordenar: Título A/Z</option>
+          <option value="client">Ordenar: Cliente A/Z</option>
+          <option value="type">Ordenar: Tipo</option>
+        </select>
+        <button class="btn ghost sm" id="btnCsv" style="font-size:12px;padding:8px 13px">Exportar CSV</button>
+        <button class="btn red sm" id="btnCopyAll" style="font-size:12px;padding:8px 13px">Copiar links filtrados</button>
+      </div>
+      <div class="tb-status" id="statusLine"></div>
+    </div>
+    <h3>Registro de entregas <span id="tblCount" style="font-size:11px;color:var(--muted);font-weight:500"></span></h3>
+    <div class="tbl-wrap"><table class="grid" id="grid">
+      <thead><tr>
+        <th>ID</th><th>Entrega</th><th>Categoria</th><th>Tipo</th><th>Data</th><th>Situação</th><th style="text-align:right">URLs</th><th>Ações</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <div class="empty" id="empty">Nenhuma entrega corresponde aos filtros. Ajuste a busca ou limpe os filtros.</div>
+    <div class="split">
+      <div><h3>Entregas por cliente</h3><div class="tbl-wrap"><table class="mini" id="tblClient"></table></div></div>
+      <div><h3>Entregas por categoria</h3><div class="tbl-wrap"><table class="mini" id="tblCat"></table></div></div>
+    </div>
+    <div class="footer">
+      <img src="logo-peretto-red.png" alt="Peretto &amp; Co.">
+      <span><strong>Marcos Luciano · AI Engineering | SEO Specialist</strong>: portfólio operacional Peretto &amp; Co. O que eu faço está publicado aqui.</span>
+      <span class="r" id="footLine"></span>
+    </div>
+  </section>
+
+</div></div>
+<div class="toast" id="toast"></div>
+<script>
+const BASE = 'https://marcoslrvusa.github.io/v4perettoco/';
+const CATS = [
+  {id:'hub', n:'01', label:'Hub de Agentes & Infraestrutura', short:'Hub & Sistema'},
+  {id:'seo-auditoria', n:'02', label:'SEO · Auditorias Técnicas', short:'Auditorias SEO'},
+  {id:'seo-reports', n:'03', label:'SEO · Prestação de Contas & Relatórios', short:'Reports SEO'},
+  {id:'trafego', n:'04', label:'Tráfego Pago · Google / Meta / Bing', short:'Tráfego pago'},
+  {id:'conteudo', n:'05', label:'Conteúdo · Blog & Editorial', short:'Conteúdo'},
+  {id:'sdr-ia', n:'06', label:'SDR IA · Hub & Correções', short:'SDR IA'},
+  {id:'ai-visibility', n:'07', label:'AI Visibility · AIO / GEO', short:'AI Visibility'},
+  {id:'marketplace', n:'08', label:'Marketplaces & Estratégia', short:'Marketplaces'},
+  {id:'sites', n:'09', label:'Sites, Landing Pages & Templates', short:'Sites & Templates'},
+  {id:'share-search', n:'10', label:'Share of Search · Produto, Propostas & Diagnóstico', short:'Share of Search'}
+];
+const D = [
+{cat:'hub', client:'V4 Peretto', type:'automacao', t:'Handoff técnico', title:'SDR IA: Handoff técnico', desc:'8 marcas, 14 workflows ativos, arquitetura, runbooks, incidentes e plano 30/60/90, com o estado real em 13/11.', href:'sdr-ia-handoff-tecnico.html',dt:'13/11/2026'},
+{cat:'hub', client:'V4 Peretto', type:'hub', t:'Tipo', title:'Hub de Agentes V4 Peretto: Portal Principal', desc:'Ecossistema completo: 37 agentes, 102 skills, 8 times e Opensquad. Documentação navegável + export ZIP.', href:'hub-de-agentes/',dt:'17/08/2026',st:'parcial'},
+{cat:'hub', client:'V4 Peretto', type:'hub', t:'Docs', title:'Documentação Completa do Agent Hub', desc:'Referência integral do hub: arquitetura, camadas, skills, agentes e governança.', href:'hub-de-agentes/documentacao-completa.html',dt:'17/08/2026',st:'parcial'},
+{cat:'hub', client:'V4 Peretto', type:'hub', t:'Infra', title:'Infraestrutura Inteligente: 11 Skills Técnicas', desc:'Camada técnica do hub: skills de infra, integrações, MCPs e operação.', href:'hub-de-agentes/infra-skills-completa.html',dt:'17/08/2026',st:'parcial'},
+{cat:'hub', client:'V4 Peretto', type:'hub', t:'Operação', title:'Manual Operacional: Times de Agentes', desc:'Rotina de operação dos times: papéis, ritos, checkpoints e qualidade.', href:'hub-de-agentes/manual-operacional-times.html',dt:'17/08/2026',st:'parcial'},
+{cat:'hub', client:'V4 Peretto', type:'hub', t:'Legado', title:'Agents Hub: Versão Legada (101 skills)', desc:'Versão anterior do hub mantida para referência histórica e links externos.', href:'agents-hub.html',dt:'17/08/2026',st:'legado'},
+{cat:'hub', client:'V4 Peretto', type:'hub', t:'PDI', title:'Portal de Entregas: PDI Marcos Perettoco', desc:'Índice das atividades do PDI: orquestração n8n, clean code, dados e IA.', href:'pdi-portal.html',dt:'27/08/2026'},
+{cat:'hub', client:'V4 Peretto', type:'hub', t:'PDI', title:'PDI: Padrão Universal de Erros n8n', desc:'Padrão corporativo de tratamento de erros em workflows n8n + apresentações.', href:'pdi-err-n8n/',dt:'25/08/2026', sub:[['Apresentação A1: Orquestração corporativa','pdi-err-n8n/pdi-orquestracao-corporativa-n8n-a1.html']]},
+{cat:'hub', client:'V4 Peretto', type:'automacao', t:'Rotina', title:'P·I·A: Análise de Rotinas × Agentes de Operação', desc:'Mapeamento de rotinas internas versus capacidade dos agentes de operação v4.', href:'projetos/Rotinas%20P.I.A/pia-analise-completa.html',dt:'08/06/2026'},
+{cat:'hub', client:'V4 Peretto', type:'automacao', t:'AI Ops', title:'AI Ops V4: Apresentação Principal', desc:'Visão da infraestrutura de AI Ops corporativa da operação.', href:'projetos/Infraestrutura%20AI/v4-automations/documenta%C3%A7%C3%A3o/AI-OPS-APRESENTACAO.html',dt:'13/07/2026', sub:[['AI Ops: Case Mata Leão','projetos/Infraestrutura%20AI/v4-automations/documenta%C3%A7%C3%A3o/AI-OPS-APRESENTACAO-2.html'],['AI Ops: Infraestrutura corporativa','projetos/Infraestrutura%20AI/v4-automations/documenta%C3%A7%C3%A3o/AI-OPS-APRESENTACAO-3.html'],['AI Ops: Fórum de operações','projetos/Infraestrutura%20AI/v4-automations/documenta%C3%A7%C3%A3o/AI-OPS-APRESENTACAO-4.html']]},
+{cat:'seo-auditoria', client:'All Over Exterior', type:'auditoria', t:'Auditoria', title:'Auditoria SEO Completa: All Over Exterior', desc:'413 URLs, 35 problemas (7 críticos, 8 altos). Quick wins, schema e plano 90 dias.', href:'allover-audit/',dt:'25/08/2026'},
+{cat:'seo-auditoria', client:'All Over Exterior', type:'auditoria', t:'Auditoria', title:'Auditoria SEO Completa: All Over (mirror S1)', desc:'Variação de escopo da auditoria All Over para segunda leitura executiva.', href:'allover-seo-audit/',dt:'17/08/2026',st:'parcial'},
+{cat:'seo-auditoria', client:'Premium Cleaning', type:'auditoria', t:'Auditoria', title:'Auditoria SEO: Premium Cleaning Services NJ', desc:'211 URLs, 28 problemas (6 críticos, 7 altos). Schema local + plano 90 dias.', href:'premium-audit/',dt:'17/08/2026'},
+{cat:'seo-auditoria', client:'Premium Cleaning', type:'auditoria', t:'Auditoria', title:'Auditoria SEO: Premium Cleaning (variação)', desc:'Segunda variação da auditoria Premium para comparação de escopo.', href:'premium-seo-audit/',dt:'17/08/2026',st:'parcial'},
+{cat:'seo-auditoria', client:'Premium Cleaning', type:'auditoria', t:'AIO/GEO + Google', title:'Auditoria AIO/GEO + Google: Premium Cleaning Services', desc:'Google (CTR 0,8%, clique vazando para o insights. morto) + Bing (10/65) + 19 divergências entre o no ar e o GitHub.', href:'premium-aio-geo-novembro-2026/',dt:'11/11/2026'},
+{cat:'trafego', client:'Premium Cleaning', type:'estrategia', t:'Account Planning', title:'Account Planning: Premium Cleaning Services (Nov/2026)', desc:'Causa raiz do SEO/AIO (43 Discovered, 0 Crawled-not-indexed), Bing + ChatGPT Ads (US$ 400 cada), Ubersuggest, concorrentes e plano ate 15/12.', href:'premium-account-planning-novembro-2026/',dt:'11/11/2026'},
+{cat:'trafego', client:'Premium Cleaning', type:'estrategia', t:'Account Planning', title:'Account Planning estrategico: Premium Cleaning (Q4/2026)', desc:'Funil do clique ao contrato, canais, evolucao, mapas de Local SEO, SEO/AIO/GEO, inteligencia de mercado e roteiro de 90 dias.', href:'premium-planning-q426/',dt:'18/11/2026'},
+{cat:'trafego', client:'Premium Cleaning', type:'estrategia', t:'GPT Ads', title:'Planejamento de campanha | GPT Ads (Premium Cleaning Services)', desc:'Cronograma de 16/11 a 15/12 com subida da conta em 17 e 18/11, espera pela OpenAI, lançamento e otimização até a decisão. 22 tarefas com início, fim, esforço e predecessora.', href:'premium-gptads/',dt:'15/11/2026'},
+{cat:'seo-auditoria', client:'Brasland', type:'auditoria', t:'Auditoria', title:'Auditoria Técnica SEO: Brasland', desc:'18 URLs, 19 problemas (6 críticos). noindex global, robots quebrado e Fase 0 de go-live.', href:'brasland-seo-audit/',dt:'25/08/2026', sub:[['Entrega espelho: auditoria Brasland (projetos)','projetos/seo/clientes/brasland/entregas/auditoria-seo-brasland.html','parcial']]},
+{cat:'seo-auditoria', client:'Metal Indianápolis', type:'auditoria', t:'Auditoria', title:'Auditoria Técnica SEO: Metal Indianápolis', desc:'260 URLs, 25 problemas (7 críticos). Quick wins de pré-lançamento e roadmap.', href:'indianapolis-seo-audit/',dt:'17/08/2026', sub:[['Versão arquivo Q2 2026','metal-indianapolis/auditoria-seo-metal-indianapolis-Q2-2026.html']]},
+{cat:'seo-auditoria', client:'Lola Aviamentos', type:'auditoria', t:'Auditoria', title:'Auditoria Completa: SEO + AIO + GEO · Lola', desc:'Auditoria full-funnel de conteúdo, técnica e citabilidade em IAs.', href:'lola-seo-audit/',dt:'25/08/2026'},
+{cat:'seo-auditoria', client:'Lola Aviamentos', type:'auditoria', t:'AIO/GEO', title:'Auditoria AIO + GEO: Lola Aviamentos', desc:'Foco em AI Search: definition blocks, extractability e share of AI voice.', href:'lola-seo-aiogeo-audit/',dt:'25/08/2026'},
+{cat:'seo-auditoria', client:'Bioperfectus', type:'auditoria', t:'AIO/GEO', title:'Auditoria AIO/GEO: Bioperfectus', desc:'Diagnóstico de citabilidade e autoridade temática para respostas de IA.', href:'bioperfectus-aio-geo-audit/',dt:'28/08/2026'},
+{cat:'seo-auditoria', client:'SDI Odonto', type:'auditoria', t:'Auditoria', title:'Auditoria SEO + AIO + GEO: SDI Odonto', desc:'60 páginas, 61 órfãs, 507 links malformados e zero schema de produto. Score V4 37/100 + plano de 144 h.', href:'sdiodonto-seoaiogeo-audit/',dt:'20/11/2026'},
+{cat:'seo-auditoria', client:'TekSea', type:'auditoria', t:'Auditoria', title:'Auditoria Técnica SEO: TekSea', desc:'Diagnóstico técnico completo + backlog priorizado de correção.', href:'audit-teksea/',dt:'25/08/2026', sub:[['Variação TekSea (mirror)','teksea-audit/','parcial'],['Arquivo em projetos','projetos/SEO/clientes/tek%20sea/auditoria-seo-teksea.html','parcial']]},
+{cat:'seo-auditoria', client:'Grupo R1', type:'auditoria', t:'Auditoria', title:'Auditoria Técnica SEO: Grupo R1 (Q2 2026)', desc:'Diagnóstico técnico e plano de correção trimestral do Grupo R1.', href:'projetos/SEO/clientes/grupo-r1/auditoria-seo-r1grupo-Q2-2026.html',dt:'20/07/2026'},
+{cat:'seo-auditoria', client:'V4 Peretto', type:'auditoria', t:'Base', title:'SEO Problems Hub: Knowledge Base (29 problemas)', desc:'Catálogo operacional de problemas de SEO com causa, diagnóstico, solução e POP.', href:'projetos/seo/seo-problems-hub/',dt:'17/08/2026', sub:[['Mirror: SEO/seo-problems-hub','projetos/SEO/seo-problems-hub/','parcial'],['Mirror: clientes/seo-problems-hub','projetos/SEO/clientes/seo-problems-hub/','parcial']]},
+{cat:'seo-reports', client:'All Over Exterior', type:'relatorio', t:'Report', title:'SEO · Prestação de Contas: All Over (Jun 2026)', desc:'9 meses de evolução: AS 8, +106% referring domains, 40+ artigos e roadmap.', href:'allover-seo/',dt:'17/08/2026'},
+{cat:'seo-reports', client:'All Over Exterior', type:'relatorio', t:'Overview', title:'Overview Estratégico 360°: All Over', desc:'Performance, canais e recomendações executivas consolidadas.', href:'allover-overview/',dt:'17/08/2026'},
+{cat:'seo-reports', client:'All Over Exterior', type:'relatorio', t:'Receita', title:'Receita por Canais: All Over', desc:'Ticket médio, mix de canais e comparativos de receita.', href:'allover-revenue/',dt:'17/08/2026'},
+{cat:'seo-reports', client:'All Over Exterior', type:'relatorio', t:'Apresentação', title:'Presença Digital na Era da IA: All Over (v4)', desc:'Deck executivo da estratégia de presença digital orientada a IA.', href:'projetos/SEO/clientes/allover-seo/entregas/all-over-exterior-presentation-v4.html',dt:'27/07/2026', sub:[['Versão anterior da apresentação','projetos/SEO/clientes/allover-seo/entregas/all-over-exterior-presentation.html']]},
+{cat:'seo-reports', client:'Conserva Irrigation', type:'relatorio', t:'Histórico', title:'Histórico de Check-ins: Conserva Irrigation', desc:'Linha do tempo de check-ins e combinados da operação.', href:'conserva-irrigation-report.html',dt:'17/08/2026'},
+{cat:'seo-reports', client:'Conserva Irrigation', type:'relatorio', t:'Consolidado', title:'Relatório Consolidado: Conserva (Jul 2026)', desc:'Consolidação mensal de performance, canais e próximos passos.', href:'consolidado-conserva-junho-2026.html',dt:'17/08/2026'},
+{cat:'seo-reports', client:'Conserva Irrigation', type:'relatorio', t:'Performance', title:'Performance Analítica H1 2025 → H1 2026 (Dark)', desc:'1.347 pedidos · $997.6K líquidos · 18 meses de ServiceMinder.', href:'conserva-irrigation/relatorio-dark.html',dt:'17/08/2026'},
+{cat:'seo-reports', client:'Conserva Irrigation', type:'relatorio', t:'Semanal', title:'Relatório Analítico: Semana 2 · Conserva', desc:'Leitura semanal de performance com teoria das restrições.', href:'conserva-irrigation/analise-conserva-new-structure.html',dt:'17/08/2026'},
+{cat:'seo-reports', client:'Conserva Irrigation', type:'relatorio', t:'Mídia', title:'ROPRE Check-in · Mídia Paga: Conserva', desc:'Junho 2026: análise 80/20, otimizações de 5 minutos e plano 15 dias.', href:'conserva/analise-otimizacoes.html',dt:'17/08/2026'},
+{cat:'seo-reports', client:'Premium Cleaning', type:'relatorio', t:'Report', title:'Relatório Unificado: Premium Cleaning (Jun 2026)', desc:'Consolidação de SEO + mídia + próximos passos da conta.', href:'premium-cleaning-junho-2026.html',dt:'17/08/2026'},
+{cat:'seo-reports', client:'Diamond Tint', type:'relatorio', t:'Report', title:'Otimizações Executadas: Diamond Tint (Jun 2026)', desc:'Antes e depois das otimizações aplicadas no período.', href:'diamond-tint-optimization-jun26/',dt:'17/08/2026'},
+{cat:'seo-reports', client:'Metal Indianápolis', type:'relatorio', t:'Conteúdo', title:'Metal Indianápolis: SEO & Conteúdo', desc:'Hub de conteúdo e SEO da operação Metal Indianápolis.', href:'metal-indianapolis.html',dt:'17/08/2026'},
+{cat:'seo-reports', client:'Metal Indianápolis', type:'relatorio', t:'Inteligência', title:'Channel Intelligence Report: Metal Indianapolis', desc:'Relatório de inteligência de canais com narrativa executiva.', href:'projetos/SEO/clientes/metal-indianapolis/entregas/metal-indianapolis-storytelling.html',dt:'19/08/2026'},
+{cat:'seo-reports', client:'Metal Indianápolis', type:'relatorio', t:'Atualização', title:'Atualização 18/09: Metal Indianápolis', desc:'Atualização operacional de setembro: evolução, pendências e próximos passos.', href:'indianapolis-atualizacao-18-09.html',dt:'18/09/2026'},
+{cat:'seo-reports', client:'Metal Indianápolis', type:'relatorio', t:'Atualização', title:'Atualização 30/09: Metal Indianápolis', desc:'Atualização de fechamento do mês com o estado da operação.', href:'indianapolis-atualizacao-30-09.html',dt:'30/09/2026'},
+{cat:'seo-reports', client:'Metal Indianápolis', type:'relatorio', t:'Check-in', title:'Check-in Fase 3: Indianápolis', desc:'Leitura de check-in da fase 3: avanços, travas e combinados.', href:'indianapolis-fase3-checkin.html',dt:'30/09/2026'},
+{cat:'seo-reports', client:'Diamond Tint & Wraps', type:'relatorio', t:'Check-in', title:'Check-in Sprint 1: Diamond Tint & Wraps (ES)', desc:'Sprint 1 completo no ar: 18,449 palavras, 11 URLs publicadas e verificadas, malha 154/159 e baseline de CWV.', href:'diamond-tint-seo-checkin-noviembre.html',dt:'11/11/2026'},
+{cat:'trafego', client:'Atlas Copco', type:'trafego', t:'Google Ads', title:'Traffic Report: Atlas Copco (1ª quinz. Jun/2026)', desc:'US$ 725 · 337 cliques · 0 conversões. Diagnóstico de tracking e roadmap.', href:'atlas-copco/relatorio-consolidado.html',dt:'17/08/2026'},
+{cat:'trafego', client:'All Over Exterior', type:'trafego', t:'Google Ads', title:'Auditoria Google Ads: All Over Exterior', desc:'Estrutura, desperdício, termos e plano de reestruturação da conta.', href:'allover-google-ads-audit/',dt:'25/08/2026'},
+{cat:'trafego', client:'All Over Exterior', type:'trafego', t:'Estratégia', title:'Google Ads Search Strategy: Install · Replace · Repair', desc:'Arquitetura de campanhas search por intenção e serviço.', href:'allover-search-strategy/',dt:'11/09/2026'},
+{cat:'trafego', client:'Conserva Irrigation', type:'trafego', t:'Bing Ads', title:'Bing Ads Planning: Conserva (Jun a Set 2026)', desc:'Abertura de canal: estrutura, budget faseado e projeção 3 meses.', href:'conserva/bing-ads-planning.html',dt:'17/08/2026'},
+{cat:'trafego', client:'Conserva Irrigation', type:'trafego', t:'Google Ads', title:'Nova Estrutura de Campanhas Search: Conserva Q3', desc:'Reestruturação de campanhas search para o trimestre.', href:'nova-estrutura-campanhas-conserva-2026-q3.html',dt:'17/08/2026'},
+{cat:'trafego', client:'GSET Tennis', type:'trafego', t:'Meta Ads', title:'Meta Ads Report: GSET Tennis Academy (Jun 2026)', desc:'Performance de Meta Ads com criativos, CPL e próximos testes.', href:'gset-meta-ads-junho-2026.html',dt:'17/08/2026'},
+{cat:'trafego', client:'Construction Florida', type:'trafego', t:'Auditoria', title:'Auditoria de Mídia Paga: Construction Florida', desc:'Diagnóstico de conta e plano de correção da operação de mídia.', href:'projetos/ajuda%20rede%20v4/auditoria-media-construction-florida.html',dt:'25/08/2026'},
+{cat:'conteudo', client:'Lola Aviamentos', type:'conteudo', t:'Blog', title:'Blog AG04: Aviamentos (v1)', desc:'Peça editorial do lote AG04 para o blog da Lola.', href:'lola-blog-ag04-aviamentos.html',dt:'31/08/2026',st:'parcial'},
+{cat:'conteudo', client:'Lola Aviamentos', type:'conteudo', t:'Blog', title:'Blog AG04: Aviamentos (v2)', desc:'Segunda versão do artigo AG04 com ajustes editoriais.', href:'lola-blog-ag04-aviamentos-v2.html',dt:'01/09/2026',st:'parcial'},
+{cat:'conteudo', client:'Lola Aviamentos', type:'conteudo', t:'Blog', title:'Blog AG04: Aviamentos (v3)', desc:'Versão final do artigo AG04 aprovada para publicação.', href:'lola-blog-ag04-aviamentos-v3.html',dt:'01/09/2026'},
+{cat:'conteudo', client:'Lola Aviamentos', type:'conteudo', t:'AIO', title:'AG-02: Definition Blocks: Lola Aviamentos', desc:'Blocos de definição otimizados para citação em IAs.', href:'projetos/SEO/clientes/lola/entregas/AIO-B1-AG02-definition-blocks.html',dt:'10/08/2026'},
+{cat:'conteudo', client:'Marcos V4', type:'conteudo', t:'Blog', title:'marcosv4.cloud: Blog Posts', desc:'Compilado de posts do blog pessoal e de autoridade.', href:'marcosv4-blog-posts.html',dt:'17/08/2026'},
+{cat:'conteudo', client:'Conserva Irrigation', type:'conteudo', t:'Blog', title:'Blog Posts: Lote Combinado · Conserva', desc:'Lote de posts produzidos para a operação de conteúdo.', href:'conserva-irrigation/conserva-posts.html',dt:'17/08/2026'},
+{cat:'conteudo', client:'Metal Indianápolis', type:'conteudo', t:'Coleção', title:'Coleção Metal: 12 Artigos de Blog', desc:'Todos os 12 textos da operação de conteúdo Metal Indianápolis em um só lugar.', href:'projetos/SEO/clientes/metal-indianapolis/blog-textos/01-ferro-fundido-cinzento.html',dt:'27/07/2026', sub:[['02: Preço do ferro fundido (kg)','projetos/SEO/clientes/metal-indianapolis/blog-textos/02-preco-do-ferro-fundido-kg.html'],['03: Fábrica de roldanas','projetos/SEO/clientes/metal-indianapolis/blog-textos/03-fabrica-de-roldanas.html'],['04: Camisa de compressor','projetos/SEO/clientes/metal-indianapolis/blog-textos/04-camisa-compressor.html'],['05: Cabeçote para compressor','projetos/SEO/clientes/metal-indianapolis/blog-textos/05-cabecote-para-compressor.html'],['06: Anel de segmento do motor','projetos/SEO/clientes/metal-indianapolis/blog-textos/06-anel-de-segmento-do-motor.html'],['07: Anel de segmento preço','projetos/SEO/clientes/metal-indianapolis/blog-textos/07-anel-de-segmento-preco.html'],['08: Preço ferro fundido','projetos/SEO/clientes/metal-indianapolis/blog-textos/08-preco-ferro-fundido.html'],['09: Peças para tratores','projetos/SEO/clientes/metal-indianapolis/blog-textos/09-pecas-para-tratores.html'],['10: Fundição de ferros','projetos/SEO/clientes/metal-indianapolis/blog-textos/10-fundicao-de-ferros.html'],['11: Anel de segmento','projetos/SEO/clientes/metal-indianapolis/blog-textos/11-anel-de-segmento.html'],['12: Fabricante de peças automotivas','projetos/SEO/clientes/metal-indianapolis/blog-textos/12-fabricante-de-pecas-automotivas.html']]},
+{cat:'conteudo', client:'Metal Indianápolis', type:'conteudo', t:'On-page', title:'Page Titles: Planilha Operacional · Metal', desc:'Mapa de titles por página para implantação on-page.', href:'projetos/SEO/clientes/metal-indianapolis/page-titles-planilha.html',dt:'28/07/2026'},
+{cat:'conteudo', client:'Metal Indianápolis', type:'conteudo', t:'Imagem', title:'Relatório Alt-Text: Metal Indianápolis', desc:'Inventário e reescrita de alt-texts das imagens do site.', href:'projetos/SEO/clientes/metal-indianapolis/docs/alt-text/relatorio-alt-text.html',dt:'25/08/2026'},
+{cat:'conteudo', client:'Metal Indianápolis', type:'conteudo', t:'Schema', title:'Kit SEO JSON: Metal (implantação + schemas)', desc:'Pacote de implantação: conteúdo otimizado de produtos + schemas.', href:'projetos/SEO/clientes/metal-indianapolis/seo-json/implantacao.html',dt:'27/07/2026', sub:[['Produtos: conteúdo otimizado','projetos/SEO/clientes/metal-indianapolis/seo-json/produtos-conteudo-otimizado.html'],['Schema: Contato','projetos/SEO/clientes/metal-indianapolis/seo-json/schemas/contato.html'],['Schema: Empresa','projetos/SEO/clientes/metal-indianapolis/seo-json/schemas/empresa.html'],['Schema: Homepage','projetos/SEO/clientes/metal-indianapolis/seo-json/schemas/homepage.html'],['Schema: Produtos','projetos/SEO/clientes/metal-indianapolis/seo-json/schemas/produtos.html']]},
+{cat:'sdr-ia', client:'V4 Company', type:'automacao', t:'Hub', title:'SDR IA: Hub de Correções', desc:'Índice de todos os fixes das SDRs IA por cliente, com causa e solução.', href:'sdr-ia-hub/',dt:'17/08/2026'},
+{cat:'sdr-ia', client:'Adplan', type:'automacao', t:'Fix', title:'ADPLAN · Correção de Fluxo: SDR IA', desc:'Correção documentada do fluxo da SDR IA da Adplan.', href:'sdr-ia-hub/fixes/adplan-001.html',dt:'17/08/2026'},
+{cat:'sdr-ia', client:'Genics', type:'automacao', t:'Fix', title:'GENICS · Redis DNS: SDR IA', desc:'Correção de resolução DNS do Redis na operação Genics.', href:'sdr-ia-hub/fixes/genics-001.html',dt:'17/08/2026'},
+{cat:'sdr-ia', client:'Pro Análises', type:'automacao', t:'Fix', title:'PRO ANÁLISES · toDateTime Undefined: SDR IA', desc:'Correção de erro de data no pipeline da SDR.', href:'sdr-ia-hub/fixes/pro-analises-001.html',dt:'17/08/2026'},
+{cat:'sdr-ia', client:'Schwalm', type:'automacao', t:'Fix', title:'SCHWALM · Null Constraint Telefone: SDR IA', desc:'Correção de constraint nula no campo telefone.', href:'sdr-ia-hub/fixes/schwalm-001.html',dt:'17/08/2026'},
+{cat:'sdr-ia', client:'Signor', type:'automacao', t:'Fix', title:'SIGNOR · Task Runner: SDR IA', desc:'Correção do task runner da SDR IA da Signor.', href:'sdr-ia-hub/fixes/signor-001.html',dt:'17/08/2026'},
+{cat:'sdr-ia', client:'Sofia', type:'automacao', t:'Fix', title:'SOFIA · Rate Limit Chatwoot: SDR IA', desc:'Tratamento de rate limit da integração Chatwoot.', href:'sdr-ia-hub/fixes/sofia-001.html',dt:'17/08/2026'},
+{cat:'sdr-ia', client:'V4 Interno', type:'automacao', t:'Fix', title:'V4 INTERNO · Ekyte 404: SDR IA', desc:'Correção de 404 na integração com o Ekyte.', href:'sdr-ia-hub/fixes/v4-interno-001.html',dt:'17/08/2026'},
+{cat:'sdr-ia', client:'Signor Concretos', type:'automacao', t:'Entrega', title:'Signor × V4: Alinhamento SDR IA', desc:'Engenharia de confiabilidade: alinhamento técnico da operação.', href:'projetos/SDR%20IA/%5BSDR-AI%5D%20Signor/entregas/signor-alinhamento-ia.html',dt:'19/08/2026'},
+{cat:'sdr-ia', client:'Signor Concretos', type:'automacao', t:'Entrega', title:'Signor · A obra por trás da conversa (v4)', desc:'Narrativa de confiança da SDR IA. Versão executiva v4.', href:'projetos/SDR%20IA/%5BSDR-AI%5D%20Signor/entregas/signor-checkin-confianca-v4.html',dt:'13/08/2026'},
+{cat:'sdr-ia', client:'Signor Concretos', type:'automacao', t:'Entrega', title:'Signor · Check-in de Confiança', desc:'Leitura de confiança da operação SDR IA no check-in.', href:'projetos/SDR%20IA/%5BSDR-AI%5D%20Signor/entregas/signor-checkin-confianca.html',dt:'04/08/2026',st:'parcial'},
+{cat:'sdr-ia', client:'Signor Concretos', type:'automacao', t:'Report', title:'SDR IA Signor · Relatório de Melhorias', desc:'Backlog de melhorias aplicadas e planejadas na SDR.', href:'projetos/SDR%20IA/%5BSDR-AI%5D%20Signor/entregas/signor-checkin-relatorio-melhorias.html',dt:'04/08/2026'},
+{cat:'sdr-ia', client:'Signor Concretos', type:'automacao', t:'Story', title:'Signor · A história da SDR IA (storytelling)', desc:'Versão narrativa da evolução da SDR IA da Signor.', href:'projetos/SDR%20IA/%5BSDR-AI%5D%20Signor/entregas/signor-checkin-storytelling.html',dt:'04/08/2026'},
+{cat:'ai-visibility', client:'V4 Company', type:'automacao', t:'Produto', title:'AI Visibility: Arquitetura de Agentes', desc:'Desenho técnico do produto de visibilidade em IAs.', href:'projetos/AEO-GEO/ai-visibility-agent-architecture.html',dt:'31/05/2026'},
+{cat:'ai-visibility', client:'V4 Company', type:'automacao', t:'Docs', title:'AI Visibility: Documentação Técnica (dev)', desc:'Especificação para implementação do produto.', href:'projetos/AEO-GEO/ai-visibility-dev.html',dt:'31/05/2026'},
+{cat:'ai-visibility', client:'V4 Company', type:'automacao', t:'Landing', title:'AI Visibility: Landing Comercial', desc:'Página de venda: sua marca citada por inteligências artificiais.', href:'projetos/AEO-GEO/ai-visibility-landing.html',dt:'31/05/2026'},
+{cat:'ai-visibility', client:'V4 Company', type:'automacao', t:'Produto', title:'AI Visibility: Documentação Cliente', desc:'Visão do produto para apresentação a clientes.', href:'projetos/AEO-GEO/ai-visibility-produto.html',dt:'31/05/2026'},
+{cat:'ai-visibility', client:'V4 Company', type:'automacao', t:'Portal', title:'AI Visibility: Portal de Diagnóstico Gratuito', desc:'Ferramenta de entrada: diagnóstico gratuito de visibilidade em IA.', href:'projetos/AEO-GEO/portal/',dt:'31/05/2026'},
+{cat:'ai-visibility', client:'V4 Company', type:'automacao', t:'Template', title:'Template: Dashboard de Auditoria AI Visibility', desc:'Modelo reutilizável de dashboard de diagnóstico.', href:'projetos/AEO-GEO/docs/templates/dashboard-auditoria.html',dt:'31/05/2026'},
+{cat:'ai-visibility', client:'V4 Company', type:'automacao', t:'Template', title:'Template: Kickoff AIO/GEO', desc:'Formulário padrão de kickoff para projetos AIO/GEO.', href:'projetos/AEO-GEO/docs/templates/kickoff-aio-geo.html',dt:'31/05/2026'},
+{cat:'ai-visibility', client:'V4 Company', type:'estrategia', t:'Guia', title:'Guia Comercial: Como sua marca passa a ser a resposta da IA', desc:'AIO + GEO para cliente leigo: dados estruturados, extractability, speakable, auditoria, sprint espelho e cronograma de 12 semanas.', href:'bases/ai-visibility/entregas/comercial/aio-geo-guia-comercial.html',dt:'16/11/2026',sub:[['Versão em PDF (21 páginas)','bases/ai-visibility/entregas/comercial/aio-geo-guia-comercial.pdf']]},
+{cat:'marketplace', client:'Alto Calçados', type:'estrategia', t:'Apresentação', title:'Alto Calçados: Expansão em Marketplaces', desc:'Deck de expansão: canais, sortimento e operação.', href:'alto-calcados-apresentacao.html',dt:'12/09/2026'},
+{cat:'marketplace', client:'Alto Calçados', type:'estrategia', t:'Auditoria', title:'Alto Calçados: Auditoria & Expansão', desc:'Diagnóstico e plano de expansão em marketplaces.', href:'alto-calcados-auditoria.html',dt:'10/09/2026'},
+{cat:'marketplace', client:'Marcos Luciano', type:'estrategia', t:'Framework', title:'Pattern Detection: Gestão de Marketplace (light)', desc:'Framework pessoal: 5 dimensões, 8 padrões e playbook de operação.', href:'gestao-marketplace-marcos-light.html',dt:'17/08/2026'},
+{cat:'marketplace', client:'Marcos Luciano', type:'estrategia', t:'Framework', title:'Pattern Detection: Gestão de Marketplace (dark)', desc:'Versão dark do framework para apresentação.', href:'gestao-marketplace-marcos-dark.html',dt:'17/08/2026'},
+{cat:'marketplace', client:'Amiguros', type:'estrategia', t:'Experiência', title:'Amiguros: Experiência de Conexão', desc:'Entrega de experiência e posicionamento da operação Amiguros.', href:'experiencia-amiguros.html',dt:'29/07/2026'},
+{cat:'sites', client:'Premium Contractors', type:'site', t:'Website', title:'Premium Contractors LLC: Website (Newark, NJ)', desc:'Website comercial de construção entregue em produção.', href:'projetos/Websites/premium-contractors-website/',dt:'13/05/2026'},
+{cat:'sites', client:'Brinks / Cofres', type:'site', t:'Landing', title:'Rede Brinks Pay: Front', desc:'Front-end da campanha Rede Brinks Pay.', href:'mkt_landpages/redebrinkspay-front/redebrinkspay-front/index.html',dt:'01/06/2026'},
+{cat:'sites', client:'Brinks / Cofres', type:'site', t:'Landing', title:'Valores que se Completam: Front', desc:'Front-end institucional da campanha.', href:'mkt_landpages/valoresquesecompletam-front/valoresquesecompletam-front/index.html',dt:'01/06/2026'},
+{cat:'sites', client:'Brinks / Cofres', type:'site', t:'E-mail', title:'Meu Cofre Inteligente: E-mail Marketing', desc:'Template de e-mail da campanha Meu Cofre Inteligente.', href:'mkt_landpages/meucofreinteligente-front/meucofreinteligente-front/email.html',dt:'01/06/2026'},
+{cat:'sites', client:'V4 Peretto', type:'site', t:'Template', title:'Dashboard Gestão de Projetos SEO (template)', desc:'Modelo de dashboard executivo reutilizável por cliente.', href:'dashboard/',dt:'02/09/2026'},
+{cat:'share-search', client:'V4 Company', type:'estrategia', t:'Referência', title:'Share of Search: Documento de referência do produto', desc:'Base técnica do produto: conceito, módulos e método de medição de share.', href:'share-of-search/',dt:'18/09/2026'},
+{cat:'share-search', client:'V4 Company', type:'estrategia', t:'Relatório', title:'Share of Search: Relatório inicial de produtização', desc:'Versão relatório do documento de produtização do produto.', href:'share-of-search-relatorio.html',dt:'18/09/2026',st:'parcial'},
+{cat:'share-search', client:'V4 Company', type:'estrategia', t:'Apresentação', title:'Share of Search: Apresentação didática conceitual', desc:'Material didático com exemplos fictícios: conceito, leitura de gráficos, concorrentes, brand visibility e estratégias.', href:'gpcorp-share-of-search.html',dt:'02/10/2026'},
+{cat:'share-search', client:'V4 Company', type:'estrategia', t:'Proposta', title:'Report Mensal Share of Search: Proposta comercial', desc:'Proposta corporativa: escopo técnico SPEC, inteligência consultiva, esforço e investimento.', href:'proposta-report-mensal-share-of-search.html',dt:'02/10/2026'},
+{cat:'share-search', client:'V4 Company', type:'estrategia', t:'Escopo', title:'Report Mensal Share of Search: Escopo do acompanhamento', desc:'Escopo do report mensal: itens fixos, cadência, limites e investimento.', href:'escopo-report-mensal-share-of-search.html',dt:'02/10/2026'},
+{cat:'hub', client:'V4 Peretto', type:'hub', t:'Docs v2', title:'Documentação de Software: Hub de Agentes (v2 canônica)', desc:'Documentação de software: existência, arquitetura, inventário verificado, manutenção e roadmap.', href:'projetos/hub-agentes-ia/',dt:'14/09/2026'},
+{cat:'seo-reports', client:'Metal Indianápolis', type:'relatorio', t:'Fechamento', title:'Recuperação SEO pós-migração: Metal Indianápolis', desc:'Regressão causada pelos ajustes de CSS pós-go-live, evidências, correções executadas e projeção moderada até março de 2027.', href:'relatorio-seo-metal/',dt:'08/11/2026'}
+];
+const $ = id => document.getElementById(id);
+const absUrl = h => h.startsWith('http') ? h : BASE + h;
+const escQ = s => s.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+const TYPE_LABEL = {hub:'Hub / Sistema', auditoria:'Auditoria', relatorio:'Relatório', trafego:'Tráfego pago', conteudo:'Conteúdo', automacao:'Automação / IA', site:'Site / Template', estrategia:'Estratégia'};
+const CATMAP = {}; CATS.forEach(c => CATMAP[c.id] = c);
+const CODE = {}; CATS.forEach(c => CODE[c.id] = c.short.split(' ')[0].slice(0,3).toUpperCase());
+const ST_LABEL = {atual:'Atual', parcial:'Legado parcial', legado:'Legado'};
+const ST_CLASS = {atual:'st-ok', parcial:'st-warn', legado:'st-off'};
+const dtKey = s => { const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s || ''); return m ? (m[3]+m[2]+m[1]) : '00000000'; };
+
+let ROWS = [];
+D.forEach((d, i) => {
+  const code = (CODE[d.cat] || 'IT') + '-' + String(i + 1).padStart(2, '0');
+  const pst = d.st || 'atual';
+  ROWS.push({code, parent:i, child:-1, cat:d.cat, client:d.client, type:d.type, tlabel:d.t || TYPE_LABEL[d.type] || d.type, title:d.title, desc:d.desc, href:d.href, dt:d.dt || 'n/d', st:pst});
+  (d.sub || []).forEach((s, j) => {
+    ROWS.push({code:code + '.' + (j + 1), parent:i, child:j, cat:d.cat, client:d.client, type:d.type, tlabel:'Vinculada', title:s[0], desc:'Link vinculado a "' + d.title + '".', href:s[1], dt:d.dt || 'n/d', st:s[2] || pst});
+  });
+});
+const openKids = new Set();
+
+const sideNav = $('sideNav');
+CATS.forEach(c => {
+  const n = D.filter(d => d.cat === c.id).length;
+  const li = document.createElement('li');
+  li.innerHTML = '<a class="sb-link" data-nav="' + c.id + '">' + c.n + ' · ' + c.short + ' <span class="n">' + n + '</span></a>';
+  sideNav.appendChild(li);
+});
+const clients = [...new Set(D.map(d => d.client))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+clients.forEach(c => { const o=document.createElement('option'); o.value=c; o.textContent=c; $('fClient').appendChild(o); });
+CATS.forEach(c => { const o=document.createElement('option'); o.value=c.id; o.textContent=c.n+' · '+c.label; $('fCat').appendChild(o); });
+
+(function stats(){
+  $('pEntregas').textContent = D.length;
+  $('pUrls').textContent = ROWS.length;
+  $('pClients').textContent = clients.length;
+  $('footLine').textContent = D.length + ' entregas · ' + ROWS.length + ' URLs · ' + clients.length + ' clientes e frentes';
+})();
+
+(function feat(){
+  const top = D.slice().sort((a,b)=>dtKey(b.dt).localeCompare(dtKey(a.dt))).slice(0,6);
+  $('featGrid').innerHTML = top.map(d => {
+    const c = CATMAP[d.cat];
+    return '<div class="feat-card"><div class="name"><a href="' + d.href + '" target="_blank" rel="noopener">' + d.title + '</a></div>'
+      + '<div class="desc">' + d.desc + '</div>'
+      + '<div class="meta"><span class="meta-tag hot">' + d.dt + '</span><span class="meta-tag">' + c.short + '</span><span class="meta-tag">' + d.client + '</span></div></div>';
+  }).join('');
+})();
+
+(function portfolio(){
+  let hc = '<tr><th>Cliente / frente</th><th style="text-align:right">Entregas</th><th style="text-align:right">URLs</th></tr>';
+  clients.map(c => {
+    const e = D.filter(d=>d.client===c).length;
+    const u = ROWS.filter(r=>r.client===c).length;
+    return {c,e,u};
+  }).sort((a,b)=>b.u-a.u).forEach(r => { hc += '<tr><td><strong>'+r.c+'</strong></td><td class="n">'+r.e+'</td><td class="n">'+r.u+'</td></tr>'; });
+  $('tblClient').innerHTML = hc;
+  let hg = '<tr><th>Categoria</th><th style="text-align:right">Entregas</th><th style="text-align:right">URLs</th></tr>';
+  CATS.forEach(c => {
+    const e = D.filter(d=>d.cat===c.id).length;
+    const u = ROWS.filter(r=>r.cat===c.id).length;
+    hg += '<tr><td><strong>'+c.n+' · '+c.short+'</strong></td><td class="n">'+e+'</td><td class="n">'+u+'</td></tr>';
+  });
+  $('tblCat').innerHTML = hg;
+})();
+
+function filtered(){
+  const q = $('q').value.trim().toLowerCase();
+  const fc = $('fClient').value, fk = $('fCat').value, ft = $('fType').value, fs = $('fStatus').value;
+  const words = q ? q.split(/\s+/) : [];
+  return ROWS.filter(r => {
+    if (fc && r.client !== fc) return false;
+    if (fk && r.cat !== fk) return false;
+    if (ft && r.type !== ft) return false;
+    if (fs && r.st !== fs) return false;
+    if (r.child >= 0 && !openKids.has(r.parent) && !q) return false;
+    if (!words.length) return true;
+    const hay = (r.title+' '+r.client+' '+r.desc+' '+r.href+' '+(CATMAP[r.cat]?CATMAP[r.cat].label:'')+' '+r.tlabel).toLowerCase();
+    return words.every(w => hay.includes(w));
+  });
+}
+function sorted(rows){
+  const m = $('fSort').value;
+  const arr = rows.slice();
+  if (m === 'title') arr.sort((a,b)=>a.title.localeCompare(b.title,'pt-BR'));
+  else if (m === 'client') arr.sort((a,b)=>a.client.localeCompare(b.client,'pt-BR')||a.title.localeCompare(b.title,'pt-BR'));
+  else if (m === 'type') arr.sort((a,b)=>a.tlabel.localeCompare(b.tlabel,'pt-BR')||a.title.localeCompare(b.title,'pt-BR'));
+  else if (m === 'date') arr.sort((a,b)=>(dtKey(b.dt).localeCompare(dtKey(a.dt)))||(a.parent-b.parent)||(a.child-b.child));
+  else arr.sort((a,b)=>(CATS.findIndex(c=>c.id===a.cat)-CATS.findIndex(c=>c.id===b.cat))||(a.parent-b.parent)||(a.child-b.child));
+  return arr;
+}
+function kidCount(i){ return ROWS.filter(r=>r.parent===i && r.child>=0).length; }
+
+function render(){
+  const rows = sorted(filtered());
+  const tb = $('rows');
+  let html = '', lastCat = null;
+  const grouped = $('fSort').value === 'cat' && !$('q').value.trim();
+  rows.forEach(r => {
+    if (grouped && r.child < 0 && r.cat !== lastCat){
+      lastCat = r.cat;
+      const c = CATMAP[r.cat];
+      const n = rows.filter(x=>x.cat===r.cat && x.child<0).length;
+      html += '<tr class="grp"><td colspan="8">' + c.n + ' · ' + c.label + ' <span class="cnt">· ' + n + ' entrega(s)</span><button class="gcopy" onclick="copyCat(\''+c.id+'\',this)">Copiar links da categoria</button></td></tr>';
+    }
+    if (r.child >= 0){
+      html += '<tr class="data child"><td class="id">' + r.code + '</td>'
+        + '<td class="main"><div class="tt"><a href="' + r.href + '" target="_blank" rel="noopener">' + r.title + '</a></div>'
+        + '<div class="pp"><a href="' + r.href + '" target="_blank" rel="noopener">' + absUrl(r.href) + '</a></div></td>'
+        + '<td>' + CATMAP[r.cat].short + '</td>'
+        + '<td>Vinculada</td>'
+        + '<td style="white-space:nowrap">' + r.dt + '</td>'
+        + '<td><span class="st ' + ST_CLASS[r.st] + '">' + ST_LABEL[r.st] + '</span></td>'
+        + '<td style="text-align:right">·</td>'
+        + '<td class="acts"><a class="btn sm go" href="' + r.href + '" target="_blank" rel="noopener">Abrir ↗</a><button class="btn sm" onclick="copyLink(\'' + escQ(r.href) + '\',this)">Copiar ⧉</button></td></tr>';
+    } else {
+      const kc = kidCount(r.parent);
+      const open = openKids.has(r.parent);
+      html += '<tr class="data"><td class="id">' + r.code + '</td>'
+        + '<td class="main"><div class="tt"><a href="' + r.href + '" target="_blank" rel="noopener">' + r.title + '</a></div>'
+        + '<div class="cc">' + r.client + '</div>'
+        + '<div class="pp"><a href="' + r.href + '" target="_blank" rel="noopener">' + absUrl(r.href) + '</a></div>'
+        + (kc ? '<button class="toggle-link" onclick="toggleKids(' + r.parent + ')">' + (open ? '▾ Ocultar ' : '▸ Ver ') + kc + ' link(s) vinculado(s)</button>' : '')
+        + '</td>'
+        + '<td>' + CATMAP[r.cat].short + '</td>'
+        + '<td>' + r.tlabel + '</td>'
+        + '<td style="white-space:nowrap">' + r.dt + '</td>'
+        + '<td><span class="st ' + ST_CLASS[r.st] + '">' + ST_LABEL[r.st] + '</span></td>'
+        + '<td style="text-align:right"><strong>' + (1 + kc) + '</strong></td>'
+        + '<td class="acts"><a class="btn sm go" href="' + r.href + '" target="_blank" rel="noopener">Abrir ↗</a><button class="btn sm" onclick="copyLink(\'' + escQ(r.href) + '\',this)">Copiar ⧉</button></td></tr>';
+    }
+  });
+  tb.innerHTML = html;
+  $('empty').classList.toggle('show', !rows.length);
+  $('tblCount').textContent = rows.length + ' linha(s) no filtro atual';
+  const scope = ($('q').value || $('fClient').value || $('fCat').value || $('fType').value || $('fStatus').value)
+    ? 'Exibindo <strong>' + rows.filter(r=>r.child<0).length + '</strong> entrega(s) no filtro, de <strong>' + D.length + '</strong> no total.'
+    : 'Catálogo completo: <strong>' + D.length + '</strong> entregas · <strong>' + ROWS.length + '</strong> URLs publicadas.';
+  $('statusLine').innerHTML = scope;
+}
+function toggleKids(i){ openKids.has(i) ? openKids.delete(i) : openKids.add(i); render(); }
+
+function toast(msg){
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2400);
+}
+function writeText(url, okMsg){
+  const done = () => toast(okMsg || ('Link publicado copiado'));
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(done).catch(()=>fallback());
+  } else fallback();
+  function fallback(){
+    try{
+      const ta=document.createElement('textarea'); ta.value=url; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done();
+    }catch(e){ prompt('Copie o link publicado:', url); }
+  }
+}
+function copyLink(href, btn){
+  writeText(absUrl(href));
+  if (btn){ const o=btn.innerHTML; btn.innerHTML='Copiado ✓'; setTimeout(()=>btn.innerHTML=o,1400); }
+}
+function copyCat(catId, btn){
+  const list = ROWS.filter(r=>r.cat===catId).map(r=>absUrl(r.href)).join('\n');
+  writeText(list, CATMAP[catId].short + ': ' + ROWS.filter(r=>r.cat===catId).length + ' link(s) copiado(s)');
+  if (btn){ const o=btn.textContent; btn.textContent='Copiado ✓'; setTimeout(()=>btn.textContent=o,1400); }
+}
+
+['q','fClient','fCat','fType','fStatus','fSort'].forEach(id => $(id).addEventListener('input', render));
+$('btnCopyAll').onclick = function(){
+  const list = sorted(filtered()).map(r=>absUrl(r.href)).join('\n');
+  if (!list) { toast('Nada para copiar no filtro atual'); return; }
+  writeText(list, 'Filtro copiado');
+  this.textContent='Copiado ✓'; setTimeout(()=>this.textContent='Copiar links filtrados',1500);
+};
+$('btnCsv').onclick = function(){
+  const rows = sorted(filtered());
+  const esc = v => '"' + String(v).replace(/"/g,'""') + '"';
+  const csv = 'ID;Categoria;Cliente;Tipo;Data;Situacao;Titulo;URL publicada\n'
+    + rows.map(r=>[r.code, CATMAP[r.cat].label, r.client, r.child>=0?'Vinculada':r.tlabel, r.dt, ST_LABEL[r.st], r.title, absUrl(r.href)].map(esc).join(';')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(["\uFEFF"+csv], {type:'text/csv;charset=utf-8'}));
+  a.download = 'central-entregas-v4.csv'; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
+  toast('CSV exportado');
+};
+document.querySelectorAll('#sideNav [data-nav]').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  $('fCat').value = a.getAttribute('data-nav'); render();
+  document.getElementById('catalogo').scrollIntoView({behavior:'smooth'});
+  if (window.innerWidth <= 900) document.querySelector('.sidebar').classList.remove('open');
+}));
+document.querySelectorAll('#sideNav a[href^="#"]:not([data-nav])').forEach(a => a.addEventListener('click', () => {
+  if (window.innerWidth <= 900) document.querySelector('.sidebar').classList.remove('open');
+}));
+$('btnShare').onclick = function(){ writeText(BASE, 'Link do portfólio copiado'); this.textContent='Link copiado ✓'; setTimeout(()=>this.textContent='Compartilhar portfólio',1500); };
+$('btnGoCsv').onclick = () => $('btnCsv').click();
+$('menuBtn').onclick = () => document.querySelector('.sidebar').classList.toggle('open');
+
+render();
+</script>
+</body>
+</html>

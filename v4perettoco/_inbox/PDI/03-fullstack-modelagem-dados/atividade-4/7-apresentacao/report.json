@@ -1,0 +1,39 @@
+{
+  "autor": "PDI Marcos Luciano - marcosluciano.rodrigues@v4company.com",
+  "title": "Otimização de Core Web Vitals (LCP/INP/CLS) com Diagnóstico Real",
+  "slug": "fullstack-modelagem-dados-a4",
+  "sections": [
+    [
+      "1. Contexto",
+      "<h2><span class=\"num\">1.</span> Contexto</h2>"
+    ],
+    [
+      "2. Diagnóstico",
+      "<h2><span class=\"num\">2.</span> Diagnóstico</h2>"
+    ],
+    [
+      "3. Solução",
+      "<h2><span class=\"num\">3.</span> Solução</h2>"
+    ],
+    [
+      "4. Como funciona (pipeline)",
+      "<h2><span class=\"num\">4.</span> Como funciona (pipeline)</h2>"
+    ],
+    [
+      "5. Antes vs Depois",
+      "<h2><span class=\"num\">5.</span> Antes vs Depois</h2>"
+    ],
+    [
+      "6. Entregas",
+      "<h2><span class=\"num\">6.</span> Entregas</h2>"
+    ],
+    [
+      "7. Métricas",
+      "<h2><span class=\"num\">7.</span> Métricas</h2>"
+    ],
+    [
+      "8. Status final",
+      "<h2><span class=\"num\">8.</span> Status final</h2>"
+    ]
+  ]
+}

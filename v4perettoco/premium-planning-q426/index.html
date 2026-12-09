@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Cleaning - Planning Q4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Ubuntu:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0E0E0C;--ink2:#1A1814;--ink3:#26221B;--line:#34302A;
+  --paper:#F6F3EC;--paper2:#ECE7DA;--white:#FFFFFF;
+  --gold:#C9A96E;--gold-d:#7A5C22;--gold-s:#F3ECDB;
+  --red:#E50914;--red-d:#B40710;
+  --ok:#1F7A4D;--ok-bg:#E5F4EC;--warn:#A1670A;--warn-bg:#FDF3E3;--bad:#A1121C;--bad-bg:#FBEAEC;
+  --mute:#A9A396;--mute2:#5E5A50;--g-top:#10B981;--g-mid:#FBBF24;--g-low:#F87171;--g-far:#45230A;--g-nr:#F4F4F5;
+  --radius:20px;--shadow:0 1px 2px rgba(0,0,0,.05),0 18px 40px -22px rgba(0,0,0,.35);
+  --font-d:'Plus Jakarta Sans',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Ubuntu',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--font-d);letter-spacing:-.025em;line-height:1.05}
+.mono{font-family:'JetBrains Mono',monospace}
+.gold{color:var(--gold)} .lt .gold{color:var(--gold-d)}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--red));z-index:90}
+
+/* ---------- capa ---------- */
+.cover{position:relative;overflow:hidden;color:#fff;padding:96px 0 72px;background:radial-gradient(900px 420px at 82% -8%,rgba(201,169,110,.28),transparent 62%),radial-gradient(700px 380px at -5% 108%,rgba(229,9,20,.16),transparent 60%),linear-gradient(135deg,#0A0A09,#16130E 55%,#241E14)}
+.cover::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(180deg,#000 0%,transparent 85%)}
+.cover .wrap{position:relative;z-index:1}
+.kicker{display:inline-flex;align-items:center;gap:10px;font:500 12px/1 'JetBrains Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,169,110,.4);padding:9px 16px;border-radius:100px}
+.kicker::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.cover h1{font-size:clamp(46px,8vw,104px);font-weight:800;line-height:.98;margin:30px 0 22px;max-width:980px}
+.cover .sub{font-size:clamp(18px,2vw,23px);color:#CFC9BC;max-width:700px;font-weight:300}
+.cover-meta{display:flex;flex-wrap:wrap;gap:8px 30px;margin-top:30px;font-size:14px;color:#A9A396}
+.cover-meta b{color:#fff;font-weight:500}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+.kpi{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:22px 22px 20px;backdrop-filter:blur(8px)}
+.kpi .v{font:800 clamp(38px,5vw,60px)/1 var(--font-d);letter-spacing:-.04em;color:#fff}
+.kpi .v small{font-size:.45em;color:var(--gold);letter-spacing:0;margin-left:2px}
+.kpi .l{margin-top:10px;font-size:14px;color:#BDB7AA;line-height:1.35}
+
+.cover .logo{display:block;height:50px;width:auto;margin:0 0 34px}
+/* ---------- navegação ---------- */
+.toc{position:sticky;top:0;z-index:80;background:rgba(246,243,236,.9);backdrop-filter:blur(14px);border-bottom:1px solid #E4DFD2}
+.toc-in{max-width:1180px;margin:0 auto;padding:10px 28px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.toc-in::-webkit-scrollbar{display:none}
+.toc a{flex:none;font-size:13px;font-weight:500;color:var(--mute2);text-decoration:none;padding:8px 14px;border-radius:9px;white-space:nowrap;transition:.2s}
+.toc a:hover{background:var(--paper2);color:var(--ink)}
+.toc a.on{background:var(--ink);color:#fff}
+
+/* ---------- seções ---------- */
+section.band{padding:104px 0}
+.dk{background:var(--ink);color:var(--paper)}
+.lt{background:var(--paper);color:var(--ink)}
+.dk.d2{background:linear-gradient(180deg,var(--ink),#15120D)}
+.eyebrow{font:500 12px/1 'JetBrains Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-d);display:flex;align-items:center;gap:12px}
+.dk .eyebrow{color:var(--gold)}
+.eyebrow b{display:inline-grid;place-items:center;width:34px;height:34px;border:1px solid currentColor;border-radius:9px;font-weight:500;letter-spacing:0}
+.h2{font-size:clamp(34px,5vw,64px);font-weight:800;margin:20px 0 14px;max-width:900px}
+.lead{font-size:clamp(17px,1.7vw,21px);color:var(--mute2);max-width:680px;font-weight:300}
+.dk .lead{color:#B9B3A6}
+.note{margin-top:22px;font-size:13px;color:var(--mute2);max-width:900px}
+.dk .note{color:#8F897C}
+.tag{display:inline-block;font:600 10.5px/1 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:100px;vertical-align:2px}
+.tag-w{background:var(--warn-bg);color:var(--warn);border:1px solid #EFD9AE}
+.tag-ok{background:var(--ok-bg);color:var(--ok)}
+.dk .tag-ok{background:rgba(31,122,77,.25);color:#7EE0B0}
+
+/* ---------- funil ---------- */
+.funnel{margin-top:52px;display:grid;gap:12px}
+.fr{display:grid;grid-template-columns:200px 1fr 220px;gap:22px;align-items:center}
+.fr .st{font:700 19px/1.2 var(--font-d);letter-spacing:-.01em}
+.fr .st small{display:block;margin-top:5px;font:500 11px/1 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute2)}
+.fr .trk{display:flex;justify-content:center}
+.fr .bar{min-width:132px;white-space:nowrap;height:62px;border-radius:14px;display:flex;align-items:center;justify-content:center;font:800 24px/1 var(--font-d);letter-spacing:-.02em;color:#fff;background:linear-gradient(90deg,#1A1814,#3A3126);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.fr .bar::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(201,169,110,.28) 50%,transparent 70%);transform:translateX(-100%);animation:shine 4.2s ease-in-out infinite}
+.fr .bar.gold{background:linear-gradient(90deg,#8A6B2E,#C9A96E);color:#1A1405}
+.fr .bar.open{background:transparent;border:2px dashed #BDB19A;color:var(--mute2);box-shadow:none}
+.fr .bar.open::after{display:none}
+.fr .rt{font-size:14px;color:var(--mute2);line-height:1.35}
+.fr .rt b{display:block;color:var(--ink);font:700 15px/1.2 var(--font-d);margin-bottom:3px}
+.owner{display:inline-block;margin-top:6px;font:600 10px/1 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:6px;background:var(--gold-s);color:var(--gold-d)}
+.callout{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cl{background:var(--white);border:1px solid #E4DFD2;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.cl .v{font:800 46px/1 var(--font-d);letter-spacing:-.04em}
+.cl .t{margin-top:8px;font-size:15px;color:var(--mute2);line-height:1.4}
+.cl.hl{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cl.hl .t{color:#BDB7AA}
+.cl.hl .v{color:var(--gold)}
+
+/* ---------- antes / depois (corrigido) ---------- */
+.fix{margin-top:52px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.fx{background:linear-gradient(180deg,var(--ink2),#14110D);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:14px;position:relative}
+.fx .before{font-size:14px;color:#9C9689;display:flex;gap:10px;align-items:flex-start}
+.fx .before::before{content:'✕';color:#F87171;font-weight:700}
+.fx .arrow{height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.fx .after{font:700 20px/1.25 var(--font-d);letter-spacing:-.01em;color:#fff}
+.fx .chip{align-self:flex-start;margin-top:auto;font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;padding:7px 11px;border-radius:100px}
+.chip.done{background:rgba(31,122,77,.28);color:#7EE0B0}
+.chip.val{background:rgba(201,169,110,.2);color:var(--gold)}
+.root{margin-top:22px;border:1px solid rgba(201,169,110,.4);border-radius:var(--radius);padding:26px 30px;background:linear-gradient(120deg,rgba(201,169,110,.14),rgba(201,169,110,.03));display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
+.root .big{font:800 clamp(54px,7vw,92px)/.9 var(--font-d);letter-spacing:-.05em;color:var(--gold)}
+.root p{font-size:19px;color:#E8E3D6;max-width:720px}
+.root p b{color:#fff}
+
+/* ---------- canais ---------- */
+.ch{margin-top:52px;display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.cc{grid-column:span 2;background:var(--white);border:1px solid #E4DFD2;border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px}
+.cc.w3{grid-column:span 3}
+.cc .role{font:600 10.5px/1 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-d)}
+.cc h3{font-size:25px;font-weight:800;margin-top:4px}
+.cc .big{font:800 54px/1 var(--font-d);letter-spacing:-.045em;margin-top:10px}
+.cc .cap{font-size:14px;color:var(--mute2);line-height:1.4}
+.cc .mini{margin-top:auto;padding-top:14px;display:flex;flex-wrap:wrap;gap:6px}
+.pill{font:500 12.5px/1 'Ubuntu',sans-serif;padding:7px 11px;border-radius:100px;background:var(--paper);border:1px solid #E4DFD2;color:var(--mute2)}
+.pill b{color:var(--ink);font-weight:700}
+.cc.dark{background:linear-gradient(160deg,#16130E,#26201A);color:#fff;border-color:var(--ink)}
+.cc.dark .role{color:var(--gold)} .cc.dark .cap{color:#BDB7AA} .cc.dark .pill{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:#CFC9BC} .cc.dark .pill b{color:#fff}
+.leadsplit{margin-top:22px;background:var(--white);border:1px solid #E4DFD2;border-radius:var(--radius);padding:26px 30px;display:grid;grid-template-columns:260px 1fr;gap:30px;align-items:center;box-shadow:var(--shadow)}
+.leadsplit h3{font-size:21px;font-weight:800}
+.leadsplit p{font-size:14px;color:var(--mute2);margin-top:6px}
+.lb{display:grid;gap:10px}
+.lb div{display:grid;grid-template-columns:140px 1fr 36px;gap:14px;align-items:center;font-size:14px}
+.lb i{display:block;height:20px;border-radius:7px;background:linear-gradient(90deg,#8A6B2E,#C9A96E)}
+.lb i.dark{background:linear-gradient(90deg,#1A1814,#4A4033)}
+.lb b{font:800 20px/1 var(--font-d)}
+
+/* ---------- evolução ---------- */
+.tl{margin-top:56px;position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:0}
+.tl::before{content:'';position:absolute;left:0;right:0;top:11px;height:2px;background:linear-gradient(90deg,var(--gold),rgba(201,169,110,.15))}
+.tn{position:relative;padding:34px 16px 0 0}
+.tn::before{content:'';position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:var(--ink);border:3px solid var(--gold);box-shadow:0 0 0 6px rgba(201,169,110,.12)}
+.tn.now::before{background:var(--gold);box-shadow:0 0 0 7px rgba(201,169,110,.28),0 0 22px var(--gold)}
+.tn .d{font:600 12px/1 'JetBrains Mono',monospace;letter-spacing:.1em;color:var(--gold);text-transform:uppercase}
+.tn h3{font-size:19px;font-weight:700;margin:10px 0 6px;color:#fff}
+.tn p{font-size:13.5px;color:#9F998C;line-height:1.45}
+.ba{margin-top:56px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.bm{background:linear-gradient(180deg,var(--ink2),#14110D);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.bm h4{font:600 13px/1.3 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#9F998C;margin-bottom:18px}
+.bm .row{display:grid;grid-template-columns:96px 1fr 78px;gap:12px;align-items:center;margin:9px 0;font-size:13px;color:#BDB7AA}
+.bm .row i{display:block;height:24px;border-radius:7px}
+.bm .row .a{background:linear-gradient(90deg,#5A2A2A,#9A3B3B)}
+.bm .row .b{background:linear-gradient(90deg,#8A6B2E,#C9A96E)}
+.bm .row span:last-child{font:800 17px/1 var(--font-d);color:#fff;text-align:right}
+.bm .delta{margin-top:14px;display:inline-block;font:700 13px/1 'JetBrains Mono',monospace;color:#7EE0B0;background:rgba(31,122,77,.22);padding:7px 11px;border-radius:100px}
+
+/* ---------- local / mapas ---------- */
+.mapgrid{margin-top:52px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.mp{background:linear-gradient(180deg,#16130E,#0F0D0A);color:#fff;border-radius:24px;padding:26px 26px 22px;box-shadow:var(--shadow);border:1px solid #2A241B}
+.mp .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}
+.mp h3{font-size:19px;font-weight:700}
+.mp .gr{font:500 11px/1 'JetBrains Mono',monospace;letter-spacing:.1em;color:var(--gold);text-transform:uppercase;white-space:nowrap}
+.mp .q{font-size:13px;color:#9F998C;margin-bottom:16px}
+.hm{display:grid;gap:5px;padding:14px;border-radius:16px;background:radial-gradient(circle at 50% 50%,#1F1B14,#120F0B);border:1px solid #2A241B}
+.hm.n7{grid-template-columns:repeat(7,1fr)} .hm.n9{grid-template-columns:repeat(9,1fr);gap:4px}
+.hm span{aspect-ratio:1;border-radius:50%;display:block;position:relative;box-shadow:0 0 0 2px rgba(255,255,255,.88)}
+.hm .g{background:var(--g-top)} .hm .y{background:var(--g-mid)} .hm .o{background:var(--g-low)} .hm .r{background:var(--g-far)} .hm .n{background:var(--g-nr);opacity:.9}
+.hm .me::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--gold);box-shadow:0 0 14px var(--gold)}
+.mstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.ms{background:rgba(255,255,255,.05);border-radius:12px;padding:12px 12px 10px}
+.ms b{display:block;font:800 26px/1 var(--font-d);letter-spacing:-.03em}
+.ms span{font-size:11.5px;color:#9F998C}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px;font-size:13px;color:var(--mute2)}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:7px;vertical-align:-2px}
+.mini4{margin-top:20px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.mm{background:var(--white);border:1px solid #E4DFD2;border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+.mm h4{font:700 14px/1.25 var(--font-d);min-height:36px}
+.mm .hm{margin:10px 0 12px;padding:8px;gap:3px;border-radius:12px}
+.mm .hm span{box-shadow:0 0 0 1.5px rgba(255,255,255,.88)}
+.mm .kv{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute2)} .mm .kv b{color:var(--ink);font:800 16px/1 var(--font-d)}
+.comp{margin-top:34px;background:var(--white);border:1px solid #E4DFD2;border-radius:24px;padding:30px;box-shadow:var(--shadow);display:grid;grid-template-columns:300px 1fr;gap:34px}
+.comp h3{font-size:24px;font-weight:800}
+.comp p{margin-top:10px;font-size:14.5px;color:var(--mute2)}
+.cb{display:grid;gap:9px;align-content:center}
+.cb div{display:grid;grid-template-columns:220px 1fr 52px 88px;gap:12px;align-items:center;font-size:13.5px}
+.cb i{display:block;height:18px;border-radius:6px;background:#D9D2C1}
+.cb .me i{background:linear-gradient(90deg,#8A6B2E,#C9A96E)}
+.cb .me{font-weight:700}
+.cb b{font:800 15px/1 var(--font-d);text-align:right}
+.cb em{font-style:normal;font-size:12px;color:var(--mute2)}
+.ring4{margin-top:34px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.rg{background:linear-gradient(180deg,var(--ink2),#120F0B);color:#fff;border-radius:20px;padding:24px;border:1px solid var(--line)}
+.rg .n{font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--gold)}
+.rg h4{font:800 20px/1.15 var(--font-d);margin:12px 0 8px}
+.rg p{font-size:13.5px;color:#B3AD9F;line-height:1.45}
+.insight{margin-top:20px;border-left:4px solid var(--gold);background:var(--gold-s);border-radius:0 16px 16px 0;padding:18px 22px;font-size:16px;color:#3B3322;max-width:920px}
+.insight b{color:#1A1405}
+
+/* ---------- SEO / AIO / GEO ---------- */
+.layers{margin-top:52px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative}
+.ly{padding:30px 28px;border:1px solid var(--line);background:linear-gradient(180deg,var(--ink2),#14110D);position:relative}
+.ly:first-child{border-radius:var(--radius) 0 0 var(--radius)} .ly:last-child{border-radius:0 var(--radius) var(--radius) 0}
+.ly+.ly{border-left:none}
+.ly .no{font:800 66px/1 var(--font-d);letter-spacing:-.05em;color:rgba(201,169,110,.28)}
+.ly h3{font-size:26px;font-weight:800;margin:6px 0 4px;color:#fff}
+.ly .m{margin-top:14px;font:800 30px/1 var(--font-d);letter-spacing:-.03em;color:var(--gold)}
+.ly .m small{display:block;margin-top:6px;font:400 12.5px/1.3 'Ubuntu',sans-serif;letter-spacing:0;color:#9F998C}
+.ly ul{list-style:none;margin-top:18px;display:grid;gap:9px}
+.ly li{font-size:14.5px;color:#D4CEC1;display:flex;gap:10px}
+.ly li::before{content:'→';color:var(--gold)}
+.ly+.ly::after{content:'';position:absolute;left:-9px;top:50%;width:16px;height:16px;background:var(--ink);border-top:1px solid var(--gold);border-right:1px solid var(--gold);transform:rotate(45deg) translateY(-50%);z-index:2}
+.scores{margin-top:40px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.sb{background:linear-gradient(180deg,var(--ink2),#14110D);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:center}
+.dial{position:relative;width:150px;height:150px}
+.dial svg{width:150px;height:150px;transform:rotate(-90deg)}
+.dial b{position:absolute;inset:0;display:grid;place-items:center;font:800 42px/1 var(--font-d);letter-spacing:-.04em}
+.dial b small{display:block;font:500 11px/1 'JetBrains Mono',monospace;letter-spacing:.1em;color:#9F998C;margin-top:2px;text-align:center}
+.sb h4{font:700 17px/1 var(--font-d);margin-bottom:12px}
+.sbar{display:grid;grid-template-columns:120px 1fr 28px;gap:10px;align-items:center;font-size:12.5px;color:#B3AD9F;margin:6px 0}
+.sbar i{display:block;height:9px;border-radius:5px;background:linear-gradient(90deg,#8A6B2E,#C9A96E)}
+.sbar i.bad{background:linear-gradient(90deg,#8E1B24,#E5434B)}
+.sbar b{color:#fff;font:700 13px/1 var(--font-d);text-align:right}
+.play{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pb{background:var(--ink3);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.pb .k{font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.pb h4{font:800 22px/1.15 var(--font-d);margin:10px 0 12px;color:#fff}
+.pb .ev{font-size:13.5px;color:#9F998C;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.pb .ev b{color:#fff}
+.pb ul{list-style:none;display:grid;gap:8px}
+.pb li{font-size:14px;color:#D4CEC1;display:flex;gap:9px} .pb li::before{content:'›';color:var(--gold);font-weight:700}
+
+/* ---------- mídia ---------- */
+.ph{margin-top:52px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:end}
+.pc{background:var(--white);border:1px solid #E4DFD2;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;position:relative}
+.pc .n{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--gold);font:800 19px/40px var(--font-d);text-align:center}
+.pc h3{font-size:19px;font-weight:800;margin-top:6px}
+.pc .u{font:800 38px/1 var(--font-d);letter-spacing:-.04em;margin-top:6px}
+.pc .u small{font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.1em;color:var(--mute2);display:block;margin-bottom:4px;text-transform:uppercase}
+.pc .g{margin-top:10px;padding-top:12px;border-top:1px solid #E4DFD2;font-size:13.5px;color:var(--mute2);line-height:1.4}
+.pc.s1{min-height:250px}.pc.s2{min-height:290px}.pc.s3{min-height:290px}.pc.s4{min-height:340px;background:var(--ink);color:#fff;border-color:var(--ink)}
+.pc.s4 .n{background:var(--gold);color:var(--ink)} .pc.s4 .u small,.pc.s4 .g{color:#BDB7AA} .pc.s4 .g{border-color:#3A342A}
+.gauge{margin-top:34px;background:var(--ink);color:#fff;border-radius:24px;padding:30px 34px 34px;position:relative;overflow:hidden}
+.gauge h3{font-size:22px;font-weight:800}
+.gauge p{font-size:14px;color:#A9A396;margin-top:4px}
+.gtrack{position:relative;height:30px;margin:92px 0 78px;border-radius:15px;background:linear-gradient(90deg,var(--gold) 0 75%,var(--red) 75% 100%)}
+.gm{position:absolute;top:-14px;bottom:-14px;width:3px;background:#fff;border-radius:2px}
+.gm span{position:absolute;white-space:nowrap;font:700 15px/1.2 var(--font-d);text-align:center}
+.gm span small{display:block;font:400 12px/1.3 'Ubuntu',sans-serif;color:#A9A396;margin-top:2px}
+.gm.up span{bottom:calc(100% + 8px);left:50%;transform:translateX(-50%)}
+.gm.dn span{top:calc(100% + 8px);left:50%;transform:translateX(-50%)}
+.fcast{margin-top:34px;display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+.fbox{background:var(--white);border:1px solid #E4DFD2;border-radius:24px;padding:30px;box-shadow:var(--shadow)}
+.fbox h3{font-size:22px;font-weight:800}
+.fbox>p{font-size:14px;color:var(--mute2);margin-top:4px}
+.sc3{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:end}
+.sc{border-radius:16px;padding:16px;background:var(--paper);border:1px solid #E4DFD2;text-align:center}
+.sc.base{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sc .k{font:600 10.5px/1 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute2)}
+.sc.base .k{color:var(--gold)}
+.sc .v{font:800 52px/1 var(--font-d);letter-spacing:-.045em;margin:12px 0 4px}
+.sc .t{font-size:12.5px;color:var(--mute2)} .sc.base .t{color:#BDB7AA}
+.sc .c{margin-top:10px;padding-top:10px;border-top:1px solid #E4DFD2;font-size:12.5px;color:var(--mute2)} .sc.base .c{border-color:#3A342A;color:#BDB7AA}
+.sc.s-a .v{font-size:40px} .sc.s-c .v{font-size:66px}
+.worth{background:linear-gradient(160deg,#16130E,#2A2218);color:#fff;border-radius:24px;padding:30px;display:flex;flex-direction:column;gap:6px}
+.worth .k{font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.worth .v{font:800 clamp(52px,6vw,78px)/1 var(--font-d);letter-spacing:-.05em;margin-top:8px}
+.worth .v small{font-size:.32em;letter-spacing:0;color:var(--gold);margin-left:6px}
+.worth .t{font-size:14px;color:#BDB7AA}
+.mg{margin-top:auto;padding-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mg div{background:rgba(255,255,255,.07);border-radius:12px;padding:12px 10px;text-align:center}
+.mg b{display:block;font:800 22px/1 var(--font-d)} .mg span{font-size:11.5px;color:#BDB7AA}
+.scope{margin-top:16px;border:1px solid #E0CFA6;background:var(--gold-s);border-radius:var(--radius);padding:20px 26px;display:flex;gap:18px;align-items:center;font-size:15px;color:#3B3322}
+.scope b{color:#1A1405}
+.scope .ic{flex:none;width:44px;height:44px;border-radius:12px;background:var(--ink);color:var(--gold);display:grid;place-items:center;font:800 22px/1 var(--font-d)}
+
+/* ---------- próximos ---------- */
+.need{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.nd{background:linear-gradient(180deg,var(--ink2),#14110D);border:1px solid var(--line);border-radius:18px;padding:22px}
+.nd .n{font:600 12px/1 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--gold)}
+.nd h4{font:800 20px/1.15 var(--font-d);margin:10px 0 6px;color:#fff}
+.nd p{font-size:13.5px;color:#9F998C}
+.cta{margin-top:56px;background:linear-gradient(135deg,#C9A96E,#E2C58D);color:#1A1405;border-radius:28px;padding:48px 44px}
+.cta h3{font:800 clamp(30px,4.4vw,56px)/1.04 var(--font-d);letter-spacing:-.035em;max-width:880px}
+.cta p{margin-top:16px;font-size:18px;max-width:700px}
+.foot{padding:36px 0 56px;background:var(--ink);color:#8F897C;font-size:13px;border-top:1px solid #1F1B14}
+
+
+.bonus{margin-top:16px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;background:linear-gradient(120deg,#16130E,#2A2218);color:#fff;border-radius:var(--radius);padding:22px 28px;border:1px solid rgba(201,169,110,.45)}
+.bonus .v{font:800 clamp(34px,4.4vw,52px)/1 var(--font-d);letter-spacing:-.04em;color:var(--gold);white-space:nowrap}
+.bonus .v small{display:block;margin-top:6px;font:600 10.5px/1 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#BDB7AA}
+.bonus p{font-size:15px;color:#D9D3C6;max-width:760px}
+.bonus p b{color:#fff}
+.m2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.m2 b{display:block;font:800 30px/1 var(--font-d);letter-spacing:-.03em;color:var(--gold)}
+.m2 span{display:block;margin-top:6px;font-size:12.5px;line-height:1.35;color:#9F998C}
+.ix{margin-top:18px;padding:14px 16px;border:1px solid rgba(201,169,110,.45);border-radius:14px;background:rgba(201,169,110,.08)}
+.ix b{display:block;font:800 16px/1.2 var(--font-d);color:#fff}
+.ix b a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.ix p{margin-top:6px;font-size:13.5px;line-height:1.45;color:#D4CEC1}
+/* ---------- inteligência de mercado ---------- */
+.mx{margin-top:52px;display:grid;gap:14px}
+.mxh,.mxr{display:grid;grid-template-columns:1fr 1fr 1fr 1.15fr;gap:12px}
+.mxh span{font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-d);padding:0 4px}
+.mxr{position:relative;align-items:stretch}
+.mxt{grid-column:1 / -1;display:flex;align-items:center;gap:12px;font:800 22px/1.1 var(--font-d);letter-spacing:-.02em;margin-top:10px}
+.mxt i{font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.1em;color:var(--gold-d);border:1px solid #D8CDB3;border-radius:100px;padding:6px 10px;font-style:normal}
+.mxc{background:var(--white);border:1px solid #E4DFD2;border-radius:18px;padding:18px 18px 16px;font-size:14.5px;line-height:1.45;color:#3A362E;box-shadow:var(--shadow);position:relative}
+.mxc b{color:var(--ink)}
+.mxc:not(.dec)::after{content:'→';position:absolute;right:-13px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--gold);display:grid;place-items:center;font:700 12px/1 var(--font-d);z-index:2}
+.mxc.dec{background:linear-gradient(150deg,#16130E,#2A2218);color:#EFE9DA;border-color:var(--ink)}
+.mxc.dec b{color:#fff}
+.mxc .lb2{display:none}
+
+/* ---------- dúvidas do cliente ---------- */
+.qa{margin-top:52px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.qc{background:linear-gradient(180deg,var(--ink2),#14110D);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:12px}
+.qc h4{font:700 17px/1.25 var(--font-d);color:#fff;letter-spacing:-.01em}
+.qc p{font-size:14.5px;color:#C9C3B6;line-height:1.5}
+.qc p b{color:#fff}
+.qc .st{margin-top:auto;align-self:flex-start;font:600 10.5px/1 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;padding:7px 11px;border-radius:100px}
+.st.a{background:rgba(31,122,77,.28);color:#7EE0B0}
+.st.b{background:rgba(201,169,110,.2);color:var(--gold)}
+.st.c{background:rgba(229,9,20,.18);color:#FF8A90}
+
+/* ---------- roteiro de 90 dias ---------- */
+.gtw{margin-top:48px;overflow-x:auto;border-radius:24px;background:linear-gradient(180deg,var(--ink2),#120F0B);border:1px solid var(--line);padding:26px 22px 22px;box-shadow:var(--shadow)}
+.gt{min-width:1080px;display:grid;gap:9px}
+.gx{display:grid;grid-template-columns:150px repeat(13,minmax(0,1fr));gap:6px;align-items:center}
+.gx>*{grid-row:1}
+.gx .mth{font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);padding-bottom:8px;border-bottom:1px solid rgba(201,169,110,.55)}
+.gx .wk{text-align:center;font:500 10.5px/1.25 'JetBrains Mono',monospace;color:#8F897C}
+.gx .wk b{display:block;color:#fff;font-size:12.5px}
+.gx .gl{font:700 14px/1.2 var(--font-d);color:#fff}
+.gx .gl small{display:block;margin-top:3px;font:400 11px/1.3 'Ubuntu',sans-serif;color:#8F897C}
+.gx .gb{min-height:38px;display:flex;align-items:center;padding:7px 11px;border-radius:11px;font:600 12px/1.2 'Ubuntu',sans-serif;color:#fff}
+.gb.f{background:linear-gradient(90deg,#8A6B2E,#B8995D);color:#1A1405}
+.gb.b{background:#2E271D;border:1px solid rgba(201,169,110,.55)}
+.gb.c{background:linear-gradient(90deg,#8E1B24,#C41C26)}
+.gb.s{background:#3C3326;color:#EFE6CF;border:1px solid #4A4033}
+.gb.l{background:linear-gradient(90deg,#0B6B4C,#10936A)}
+.gb.h{background:repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 8px,transparent 8px 16px);border:1px dashed #6B655A;color:#BDB7AA}
+.gx.sep{margin-top:6px;padding-top:12px;border-top:1px solid var(--line)}
+.gx .gc{display:flex;flex-direction:column;align-items:center;gap:5px;font:600 10.5px/1.1 'JetBrains Mono',monospace;letter-spacing:.04em;color:var(--gold);text-align:center}
+.gx .gd{width:20px;height:20px;background:var(--gold);transform:rotate(45deg);border-radius:4px;box-shadow:0 0 14px rgba(201,169,110,.55)}
+.gx .dt{width:8px;height:8px;border-radius:50%;background:#6B655A;justify-self:center}
+.gx .sc2{width:14px;height:14px;border-radius:50%;background:var(--g-top);justify-self:center;box-shadow:0 0 0 3px rgba(16,185,129,.25)}
+.rit{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.rit b{font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-right:6px}
+.rit span{font-size:14px;color:#D4CEC1;padding:9px 14px;border:1px solid var(--line);border-radius:100px;background:rgba(255,255,255,.03)}
+.lt .rit b{color:var(--gold-d)}.lt .rit span{background:var(--white);border-color:#E4DFD2;color:#3A362E}
+.mons{margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mo{background:var(--ink3);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.mo .k{font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.mo h4{font:800 24px/1.1 var(--font-d);margin:10px 0 4px;color:#fff;letter-spacing:-.02em}
+.mo .dts{font-size:13px;color:#8F897C;margin-bottom:14px}
+.mo ul{list-style:none;display:grid;gap:9px}
+.mo li{font-size:14.5px;color:#D4CEC1;display:flex;gap:10px}
+.mo li::before{content:'✓';color:var(--gold);font-weight:700}
+.mo .gate{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;color:#BDB7AA}
+.mo .gate b{color:var(--gold)}
+
+/* ---------- animações ---------- */
+@keyframes shine{0%{transform:translateX(-100%)}55%,100%{transform:translateX(100%)}}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .d1{transition-delay:.08s}.js .d2{transition-delay:.16s}.js .d3{transition-delay:.24s}.js .d4{transition-delay:.32s}.js .d5{transition-delay:.4s}
+.js .hm span{opacity:0;transform:scale(.4);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.9,.3,1.4)}
+.js .in .hm span{opacity:1;transform:none}
+.js .fr .bar{clip-path:inset(0 50% 0 50% round 14px);opacity:.2;transition:clip-path 1s cubic-bezier(.2,.7,.2,1),opacity .6s}
+.js .fr.in .bar{clip-path:inset(0 0 0 0 round 14px);opacity:1}
+@media (prefers-reduced-motion:reduce){.js .rv,.js .hm span,.js .fr .bar{opacity:1!important;clip-path:none!important;transition:none!important}.fr .bar::after{animation:none}}
+
+/* ---------- responsivo ---------- */
+@media (max-width:980px){
+  .bonus{grid-template-columns:1fr;gap:10px}
+  .mxh{display:none} .mxr{grid-template-columns:1fr} .mxc:not(.dec)::after{display:none}
+  .mxc::before{content:attr(data-l);display:block;font:600 10.5px/1 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d);margin-bottom:8px}
+  .mxc.dec::before{color:var(--gold)}
+  .qa,.mons{grid-template-columns:1fr}
+
+  section.band{padding:72px 0}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .fr{grid-template-columns:1fr;gap:8px} .fr .rt{display:none}
+  .callout,.fix,.layers,.play,.need,.scores,.ba,.fcast,.mapgrid{grid-template-columns:1fr}
+  .ch{grid-template-columns:1fr} .cc,.cc.w3{grid-column:auto}
+  .tl{grid-template-columns:1fr;gap:6px} .tl::before{left:10px;right:auto;top:0;bottom:0;width:2px;height:auto;background:linear-gradient(180deg,var(--gold),rgba(201,169,110,.15))}
+  .tn{padding:0 0 22px 40px} .tn::before{left:1px;top:0}
+  .leadsplit,.comp{grid-template-columns:1fr}
+  .cb div{grid-template-columns:130px 1fr 44px;} .cb div em{display:none}
+  .mini4,.ring4,.ph{grid-template-columns:repeat(2,1fr)}
+  .ly:first-child,.ly:last-child{border-radius:var(--radius)} .ly+.ly{border-left:1px solid var(--line);margin-top:14px} .ly+.ly::after{display:none}
+  .root{grid-template-columns:1fr;gap:10px}
+  .sb{grid-template-columns:1fr;justify-items:start}
+  .pc.s1,.pc.s2,.pc.s3,.pc.s4{min-height:0}
+}
+@media (max-width:560px){.wrap{padding:0 20px}.cover .logo{height:40px;margin-bottom:26px}.mxt{font-size:19px}.mini4,.ring4,.ph,.kpis{grid-template-columns:1fr}.cover{padding:64px 0 52px}.cta{padding:32px 24px}}
+
+/* ---------- dados: seletor, funil vivo, tabelas, gráficos ---------- */
+.dx-sel{margin-top:34px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
+.dx-chips{display:flex;flex-wrap:wrap;gap:8px}
+.dx-chip{font:600 13.5px/1 'Ubuntu',sans-serif;display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:100px;border:1px solid #D8D2C3;background:var(--white);color:var(--mute2);cursor:pointer;transition:.2s}
+.dx-chip i{width:9px;height:9px;border-radius:50%;background:var(--gold);display:block}
+.dx-chip:hover{border-color:var(--gold-d);color:var(--ink)}
+.dx-chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.dx-chip:focus-visible,.dx-per button:focus-visible,.dx-more:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.dk .dx-chip{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.16);color:#CFC9BC}
+.dk .dx-chip:hover{border-color:var(--gold);color:#fff}
+.dk .dx-chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1A1405}
+.dx-per{display:inline-flex;padding:3px;border-radius:100px;background:var(--paper2);border:1px solid #D8D2C3}
+.dx-per button{font:600 12.5px/1 'Ubuntu',sans-serif;padding:9px 14px;border-radius:100px;border:0;background:transparent;color:var(--mute2);cursor:pointer;transition:.2s}
+.dx-per button[aria-pressed=true]{background:var(--white);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.dx-fn{margin-top:36px}
+.js .dx-fn .fr .bar{transition:clip-path 1s cubic-bezier(.2,.7,.2,1),opacity .6s,width .7s cubic-bezier(.2,.7,.2,1)}
+.dx-fn .rt em{display:block;font-style:normal;font-size:13px;color:var(--mute2);line-height:1.3}
+.dx-read{margin-top:26px;padding:18px 22px;border-left:3px solid var(--gold);background:var(--gold-s);border-radius:0 14px 14px 0;font-size:16px;color:var(--ink);max-width:940px;min-height:62px}
+.dk .dx-read{background:rgba(201,169,110,.1);color:#E8E3D6}
+.dx-read b{font-weight:700}
+.dx-warn{display:block;margin-top:10px;padding-top:10px;border-top:1px dashed rgba(122,92,34,.4);font-size:13.5px;color:var(--gold-d)}
+.cl .v small{font-size:.42em;letter-spacing:0;margin-left:3px;color:var(--mute2)}
+.cl.hl .v small{color:var(--gold)}
+
+.dx-tb{margin-top:34px;background:var(--white);border:1px solid #E4DFD2;border-radius:var(--radius);box-shadow:var(--shadow);overflow-x:auto}
+.dx-tb table{width:100%;border-collapse:collapse;min-width:680px;font-size:14.5px}
+.dx-tb th{font:600 10.5px/1.25 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute2);text-align:right;padding:14px 16px;border-bottom:1px solid #E4DFD2;background:#FBF9F4}
+.dx-tb td{padding:13px 16px;text-align:right;border-bottom:1px solid #EFEBE0;font-variant-numeric:tabular-nums;transition:background .2s}
+.dx-tb th:first-child,.dx-tb td:first-child{text-align:left}
+.dx-tb td b{font:800 17px/1 var(--font-d)}
+.dx-tb tbody tr{cursor:pointer}
+.dx-tb tbody tr:hover td{background:#FBF9F4}
+.dx-tb tr.on td{background:var(--gold-s)}
+.dx-tb tr.dim td{opacity:.42}
+.dx-tb tr.tt td{border-bottom:0;background:#FBF9F4;font-weight:700}
+.dx-tb tr.tt{cursor:default}
+.dx-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:10px}
+
+.dx-ins{margin-top:48px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.dx-card{background:linear-gradient(180deg,var(--ink2),#14110D);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.dx-card .v{font:800 clamp(34px,4vw,48px)/1 var(--font-d);letter-spacing:-.04em;color:var(--gold)}
+.dx-card .v small{font-size:.4em;color:#9F998C;letter-spacing:0;margin-left:3px}
+.dx-card p{margin-top:12px;font-size:14.5px;color:#BDB7AA;line-height:1.45}
+.dx-card.gd{background:linear-gradient(160deg,#8A6B2E,#C9A96E);border-color:#C9A96E}
+.dx-card.gd .v{color:#1A1405;font-size:clamp(26px,2.8vw,36px);white-space:nowrap}.dx-card.gd p{color:#2A2008}
+
+.dx-mx{margin-top:10px;display:grid;grid-template-columns:150px repeat(6,minmax(0,1fr)) 64px;gap:6px;align-items:stretch}
+.dx-mh{font:600 10px/1.25 'JetBrains Mono',monospace;letter-spacing:.07em;text-transform:uppercase;color:#9F998C;padding:0 4px 8px;display:flex;align-items:flex-end;justify-content:center;text-align:center}
+.dx-mh.g{color:var(--gold)}
+.dx-ml{display:flex;align-items:center;font:700 14.5px/1.2 var(--font-d);color:#fff;padding-right:8px}
+.dx-ml .dx-dot{flex:none}
+.dx-mc{border-radius:10px;min-height:48px;display:grid;place-items:center;font:800 19px/1 var(--font-d);color:#fff;border:1px solid rgba(255,255,255,.07);transition:opacity .25s,background .25s}
+.dx-mc.z{color:#5E5A50;font-weight:500}
+.dx-mx .dim{opacity:.28}
+.dx-mt{display:grid;place-items:center;font:800 17px/1 var(--font-d);color:#fff}
+
+.dx-lh{margin-top:48px;display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.dx-lh h3{font-size:24px;font-weight:800;color:#fff}
+.dx-lh span{font:500 12px/1 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#9F998C}
+.dx-lt{margin-top:16px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:linear-gradient(180deg,var(--ink2),#14110D)}
+.dx-lr{display:grid;grid-template-columns:78px 130px 1fr 150px;gap:14px;align-items:center;padding:13px 20px;border-bottom:1px solid #2A261F;font-size:14px;color:#CFC9BC}
+.dx-lr:last-child{border-bottom:0}
+.dx-lr .d{font:500 12.5px/1 'JetBrains Mono',monospace;color:#9F998C}
+.dx-lr .o{display:flex;align-items:center;font-weight:500;color:#fff}
+.dx-st{display:inline-block;justify-self:end;font:600 10.5px/1 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;padding:7px 10px;border-radius:100px;white-space:nowrap}
+.dx-st.sd{background:rgba(31,122,77,.3);color:#7EE0B0}
+.dx-st.ps{background:rgba(201,169,110,.25);color:var(--gold)}
+.dx-st.ic{border:1px solid rgba(201,169,110,.55);color:var(--gold)}
+.dx-st.nq{background:rgba(255,255,255,.08);color:#B9B3A6}
+.dx-st.jo{background:rgba(229,9,20,.18);color:#F59AA0}
+.dx-more{margin-top:14px;font:600 13.5px/1 'Ubuntu',sans-serif;padding:12px 20px;border-radius:100px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;cursor:pointer;transition:.2s}
+.dx-more:hover{border-color:var(--gold);color:var(--gold)}
+
+.dx-ch{margin-top:34px;display:grid;grid-template-columns:2fr 3fr;gap:16px}
+.dx-box{background:linear-gradient(180deg,var(--ink2),#14110D);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.dx-box h4{font:600 13px/1.3 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#9F998C;margin-bottom:18px}
+.dx-bars{display:flex;align-items:flex-end;gap:14px;height:250px}
+.dx-bc{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0}
+.dx-bc .dx-t{font:800 15px/1 var(--font-d);color:#fff;margin-bottom:7px}
+.dx-bc .dx-k{width:100%;max-width:62px;display:flex;flex-direction:column-reverse;border-radius:8px;overflow:hidden;transition:height .6s cubic-bezier(.2,.7,.2,1)}
+.dx-bc .dx-k span{display:block;width:100%;transition:height .6s cubic-bezier(.2,.7,.2,1)}
+.dx-bc .dx-m{margin-top:10px;font:600 11.5px/1 'JetBrains Mono',monospace;color:#9F998C;white-space:nowrap}
+.dx-bc .dx-e{width:100%;max-width:62px;height:8px;border-radius:4px;background:repeating-linear-gradient(45deg,#3a352c 0 4px,transparent 4px 8px)}
+.dx-leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:18px;font-size:12.5px;color:#BDB7AA}
+.dx-leg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}
+.dx-story{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.dx-story div{border:1px solid rgba(201,169,110,.35);border-radius:var(--radius);padding:22px 24px;background:linear-gradient(120deg,rgba(201,169,110,.14),rgba(201,169,110,.03))}
+.dx-story b{display:block;font:800 clamp(30px,3.4vw,42px)/1 var(--font-d);letter-spacing:-.04em;color:var(--gold)}
+.dx-story span{display:block;margin-top:10px;font-size:14.5px;color:#D5CFC2;line-height:1.45}
+
+.dx-sim{margin-top:44px;background:linear-gradient(160deg,#0E0E0C,#1E1A13);color:#fff;border-radius:24px;padding:34px;box-shadow:var(--shadow)}
+.sim-top .k{font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.sim-top h3{margin-top:12px;font-size:clamp(24px,3vw,34px);font-weight:800;max-width:760px}
+.sim-top p{margin-top:10px;font-size:15px;color:#B9B3A6;max-width:700px}
+.sim-grid{margin-top:28px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:30px;align-items:start}
+.sim-g{margin-bottom:20px}
+.sim-g>label{display:block;font:600 11px/1.3 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#9F998C;margin-bottom:9px}
+.sim-g>label small{text-transform:none;letter-spacing:0;color:var(--gold);font:500 11.5px 'Ubuntu',sans-serif;margin-left:6px}
+.sim-chips{display:flex;flex-wrap:wrap;gap:7px}
+.sim-chip{font:600 13px/1 'Ubuntu',sans-serif;padding:10px 15px;border-radius:100px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#CFC9BC;cursor:pointer;transition:.2s}
+.sim-chip:hover{border-color:var(--gold);color:#fff}
+.sim-chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1A1405}
+.sim-chip:focus-visible,.sim-in input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.sim-cap{margin-top:10px;font-size:13px;color:#A9A396;line-height:1.45;min-height:56px}
+.sim-in{display:flex;align-items:center;gap:8px;margin-top:10px;max-width:220px;border:1px solid rgba(255,255,255,.18);border-radius:12px;background:rgba(255,255,255,.05);padding:0 14px}
+.sim-in span{font:600 13px 'JetBrains Mono',monospace;color:#9F998C}
+.sim-in input{flex:1;min-width:0;background:transparent;border:0;color:#fff;font:700 18px 'Plus Jakarta Sans',sans-serif;padding:12px 0}
+.sim-in input::placeholder{color:#6F695D;font-weight:500;font-size:15px}
+.sim-row{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:end;padding:14px 0;border-bottom:1px solid #2E2A22}
+.sim-row .n{font:600 12px/1.2 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#9F998C}
+.sim-row b{font:800 30px/1 var(--font-d);letter-spacing:-.03em;color:#fff;text-align:right}
+.sim-row i{grid-column:1 / -1;font-style:normal;font-size:13px;color:var(--gold)}
+.sim-row.q b{color:var(--gold)}
+.sim-r{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sim-r>div{border-radius:16px;padding:18px 20px;border:1px solid rgba(201,169,110,.4);background:linear-gradient(120deg,rgba(201,169,110,.16),rgba(201,169,110,.04))}
+.sim-r .k{display:block;font:600 10.5px/1.3 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#B9B3A6}
+.sim-r b{display:block;margin-top:8px;font:800 clamp(30px,3.6vw,42px)/1 var(--font-d);letter-spacing:-.03em;color:var(--gold)}
+.sim-r small{display:block;margin-top:8px;font-size:12.5px;color:#B9B3A6;line-height:1.4}
+.sim-msg{padding:18px 20px;border-radius:14px;background:rgba(255,255,255,.05);font-size:14.5px;color:#D5CFC2;line-height:1.5;margin-bottom:6px}
+.sim-fine{margin-top:14px;font-size:12.5px;color:#8F897C;line-height:1.45}
+@media (max-width:980px){.sim-grid{grid-template-columns:1fr}.dx-sim{padding:24px 20px}.sim-r{grid-template-columns:1fr}}
+.dx-lt.open{max-height:560px;overflow:auto}
+.dx-st.cq{border:1px solid rgba(201,169,110,.55);color:var(--gold)}
+.dx-lr .det b{color:var(--gold);font-weight:700}
+.dx-sc{overflow-x:auto}
+.dx-ch>*,.dx-box{min-width:0}
+.dx-per{max-width:100%;overflow-x:auto}
+.dx-bars.wide{min-width:600px;gap:6px}
+.dx-bars.wide .dx-t{font-size:12px}
+.dx-bars.wide .dx-m{font-size:9.5px;text-align:center;line-height:1.35}
+.dx-mh .sh{display:none}
+.dx-abbr{display:none;margin-top:8px;font-size:11px;color:#8F897C;line-height:1.5}
+.sim-use{margin-top:10px;font:600 12.5px/1 'Ubuntu',sans-serif;padding:9px 14px;border-radius:100px;border:1px dashed rgba(201,169,110,.6);background:transparent;color:var(--gold);cursor:pointer;transition:.2s}
+.sim-use:hover{background:rgba(201,169,110,.15)}
+.dx-val{margin-top:44px}
+.dv-top .k{font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.dv-top h3{margin-top:12px;font-size:clamp(24px,3vw,34px);font-weight:800;color:#fff}
+.dv-top p{margin-top:8px;font-size:14.5px;color:#A9A396}
+.dv-grid{margin-top:22px;display:grid;grid-template-columns:2fr 3fr;gap:16px;align-items:stretch}
+.dv-stats{display:grid;gap:12px}
+.dv-st{border-radius:var(--radius);padding:20px 22px;border:1px solid var(--line);background:linear-gradient(180deg,var(--ink2),#14110D)}
+.dv-st .k{display:block;font:600 10.5px/1.3 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#9F998C}
+.dv-st b{display:block;margin-top:8px;font:800 clamp(28px,3.4vw,40px)/1 var(--font-d);letter-spacing:-.03em;color:#fff}
+.dv-st b small{font-size:.42em;letter-spacing:0;color:#B9B3A6;margin-left:3px}
+.dv-st p{margin-top:8px;font-size:13px;color:#B9B3A6;line-height:1.4}
+.dv-st.hi{background:linear-gradient(160deg,#8A6B2E,#C9A96E);border-color:#C9A96E}
+.dv-st.hi .k,.dv-st.hi p{color:#2A2008}.dv-st.hi b{color:#1A1405}.dv-st.hi b small{color:#3B2D0C}
+.dv-st.open{border:1px dashed rgba(201,169,110,.55);background:transparent}
+.dv-st.open b{color:var(--gold)}
+.dv-chart{background:linear-gradient(180deg,var(--ink2),#14110D);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;min-width:0}
+.dv-chart h4{font:600 13px/1.3 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#9F998C;margin-bottom:14px}
+.dv-chart .dx-bars{height:260px}
+.dv-chart .dx-t{font-size:11px;white-space:nowrap}
+.dv-chart .dx-m{text-align:center;line-height:1.35}
+.dv-chart .dx-m em{display:block;font-style:normal;font:500 9px/1.3 'Ubuntu',sans-serif;color:var(--gold);margin-top:3px;white-space:normal}
+.dv-note{margin-top:14px;font-size:13px;color:#8F897C;max-width:940px;line-height:1.5}
+@media (max-width:980px){.dv-grid{grid-template-columns:1fr}}
+.dx-hist{margin-top:44px}
+.dx-hist h3{font-size:24px;font-weight:800}
+.dx-hist .callout{margin-top:18px}
+section.band.dk+section.band.dk{border-top:1px solid var(--line)}
+@media (max-width:980px){
+  .dx-ins,.dx-story{grid-template-columns:1fr 1fr}
+  .dx-ch{grid-template-columns:1fr}
+  .dx-mx{grid-template-columns:110px repeat(6,minmax(0,1fr)) 40px;gap:4px}
+  .dx-ml{font-size:12.5px}.dx-mc{font-size:16px;min-height:42px}
+  .dx-lr{grid-template-columns:62px 1fr 128px;gap:10px;padding:12px 14px}
+  .dx-lr .det{grid-column:1 / -1;order:5;font-size:13px;color:#9F998C}
+}
+@media (max-width:560px){
+  .dx-ins,.dx-story{grid-template-columns:1fr}
+  .dx-chip{padding:10px 13px;font-size:13px}
+  .dx-mx{grid-template-columns:84px repeat(6,minmax(0,1fr)) 30px;gap:3px}
+  .dx-mh .l{display:none}.dx-mh .sh{display:inline;font-size:9px}.dx-abbr{display:block}
+  .dx-mh{font-size:7px;letter-spacing:0;min-width:0;overflow:hidden;padding:0 0 6px}
+  .dx-ml{font-size:11.5px}.dx-mc{font-size:14px;min-height:38px}
+  .dx-bars{gap:8px}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="pg"></div>
+
+<header class="cover">
+  <div class="wrap">
+    <img class="logo" src="logo-v4-company.png" alt="V4 Company" width="193" height="50">
+    <span class="kicker">Account Planning · Estratégia de crescimento · Nov/2026</span>
+    <h1>Premium Cleaning<br><span class="gold">Planning Q4</span></h1>
+    <p class="sub">Como a Premium Cleaning transforma presença local, SEO, IA e mídia em propostas e contratos, com cada dólar ligado a um número.</p>
+    <div class="cover-meta">
+      <div><b>Cliente</b> · Premium Cleaning Services NJ &amp; NY</div>
+      <div><b>Data</b> · 18/11/2026</div>
+      <div><b>Autor</b> · Marcos Luciano, V4 Company (Peretto &amp; Co)</div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="v">69<small>%</small></div><div class="l">dos pontos no top 3 do mapa, a 1 milha, em “commercial office cleaning service”</div></div>
+      <div class="kpi"><div class="v">6<small> de 54</small></div><div class="l">oportunidades do CRM no período do Analytics (jul a 17/11) estão ativas, 2 em Service Delivery. O melhor lead do histórico, um contrato recorrente de US$ 2.200, veio do ChatGPT</div></div>
+      <div class="kpi"><div class="v"><small>US$</small>93</div><div class="l">custo por conversão no Bing, contra US$ 896 em junho</div></div>
+      <div class="kpi"><div class="v">5,0<small>★</small></div><div class="l">no Google, com 43 reviews e rank médio de 2,7 em “commercial office cleaning service”</div></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc"><div class="toc-in">
+  <a href="#funil">Funil</a><a href="#corrigido">Corrigido</a><a href="#canais">Canais</a><a href="#leads">Leads</a><a href="#evolucao">Evolução</a><a href="#local">Local SEO</a><a href="#aio">SEO · AIO · GEO</a><a href="#midia">Mídia</a><a href="#mercado">Mercado</a><a href="#duvidas">Dúvidas</a><a href="#roteiro">Roteiro 90 dias</a><a href="#proximos">Próximos passos</a>
+</div></nav>
+
+<!-- ============ 1 · FUNIL ============ -->
+<section class="band lt" id="funil"><div class="wrap">
+  <div class="eyebrow rv"><b>01</b>O funil</div>
+  <h2 class="h2 rv">Da visita ao contrato, com todos os dados que temos</h2>
+  <p class="lead rv">Visitantes e oportunidades sempre no mesmo período, o do Analytics: de 01/07 a 17/11. O período e o canal que você escolhe valem para a página inteira.</p>
+  <div class="dx-sel rv">
+    <div class="dx-chips" data-dx></div>
+    <div class="dx-per" data-per><button type="button" data-p="a" aria-pressed="true">Jul a 17/11 · todo o Analytics</button><button type="button" data-p="s" aria-pressed="false">Desde 01/09</button></div>
+  </div>
+  <div class="funnel dx-fn">
+    <div class="fr"><div class="st">Visitantes<small>topo · Analytics</small></div><div class="trk"><div class="bar" id="fb0"></div></div><div class="rt"><b id="fr0b"></b><em id="fr0s"></em><span class="owner">V4 · Tráfego e SEO</span></div></div>
+    <div class="fr"><div class="st">Oportunidades<small>contato · CRM</small></div><div class="trk"><div class="bar" id="fb1"></div></div><div class="rt"><b id="fr1b"></b><em id="fr1s"></em><span class="owner">V4 · Site e CRO</span></div></div>
+    <div class="fr"><div class="st">Ativas no funil<small>triagem</small></div><div class="trk"><div class="bar gold" id="fb2"></div></div><div class="rt"><b id="fr2b"></b><em id="fr2s"></em><span class="owner">V4 + Premium</span></div></div>
+    <div class="fr"><div class="st">Proposta enviada<small>oportunidade</small></div><div class="trk"><div class="bar gold" id="fb3"></div></div><div class="rt"><b id="fr3b"></b><em id="fr3s"></em><span class="owner">Premium · Comercial</span></div></div>
+    <div class="fr"><div class="st">Service Delivery<small>fechamento</small></div><div class="trk"><div class="bar gold" id="fb4"></div></div><div class="rt"><b id="fr4b"></b><em id="fr4s"></em><span class="owner">Premium · Comercial</span></div></div>
+  </div>
+  <div class="dx-read rv" id="fread" aria-live="polite"></div>
+  <div class="callout">
+    <div class="cl rv d1" id="fc1"></div>
+    <div class="cl rv d2" id="fc2"></div>
+    <div class="cl hl rv d3"><div class="v">0</div><div class="t">eventos principais no GA4, em todos os meses. O formulário ainda não conta como conversão no Analytics: o lead vem do GoHighLevel.</div></div>
+  </div>
+  <div class="dx-sim rv" id="sim">
+    <div class="sim-top"><span class="k">Simulador de investimento</span><h3>Se o ritmo observado se repetir, o que cada dólar rende?</h3><p>Não é meta nem promessa: usa só taxas que já medimos. O retorno fica em aberto até validarmos ticket e margem em call.</p></div>
+    <div class="sim-grid">
+      <div class="sim-ctl">
+        <div class="sim-g"><label>Canal</label><div class="sim-chips" data-sg="ch"><button type="button" class="sim-chip" data-v="bing" aria-pressed="true">Bing Ads</button><button type="button" class="sim-chip" data-v="gpt" aria-pressed="false">ChatGPT Ads</button></div></div>
+        <div class="sim-g" id="sim-sc"><label>Cenário do topo do funil</label><div class="sim-chips" data-sg="sc"><button type="button" class="sim-chip" data-v="cons" aria-pressed="false">Conservador</button><button type="button" class="sim-chip" data-v="base" aria-pressed="true">Base</button><button type="button" class="sim-chip" data-v="opt" aria-pressed="false">Otimista</button></div><p class="sim-cap" id="simcap"></p></div>
+        <div class="sim-g" id="sim-cl"><label>Oportunidades ativas que viram contrato <small>hipótese, validar na call</small></label><div class="sim-chips" data-sg="cl"><button type="button" class="sim-chip" data-v="0.1" aria-pressed="true">10%</button><button type="button" class="sim-chip" data-v="0.2" aria-pressed="false">20%</button><button type="button" class="sim-chip" data-v="0.3" aria-pressed="false">30%</button></div></div>
+        <div class="sim-g"><label>Investimento</label><div class="sim-chips" data-sg="inv"><button type="button" class="sim-chip" data-v="200" aria-pressed="false">US$ 200</button><button type="button" class="sim-chip" data-v="400" aria-pressed="true">US$ 400</button><button type="button" class="sim-chip" data-v="800" aria-pressed="false">US$ 800</button></div><div class="sim-in"><span>US$</span><input id="siminv" type="number" min="50" step="50" value="400" inputmode="numeric" aria-label="Investimento em dólares"></div></div>
+        <div class="sim-g"><label>Ticket mensal por contrato <small>preencher na call</small></label><div class="sim-in"><span>US$</span><input id="simtk" type="number" min="0" step="100" placeholder="a definir" inputmode="numeric" aria-label="Ticket mensal por contrato"></div><button type="button" class="sim-use" id="simuse">Usar US$ 2.200, o maior valor do CRM</button><p class="sim-cap" style="min-height:0;margin-top:6px">Valor do contrato recorrente de jan/2026. Período de cobrança a confirmar.</p></div>
+      </div>
+      <div class="sim-out" id="simo" aria-live="polite"></div>
+    </div>
+  </div>
+  <p class="note">Barras ilustram a ordem das etapas; os números são os reais. Analytics: propriedade Premium Contractors, 01/07 a 17/11 (novembro tem 17 dias). CRM: export completo do GoHighLevel de 18/11, com 180 registros de set/2025 a nov/2026. Saíram 22 registros de teste e 8 duplicados de contato, ficando 150 oportunidades. A página usa só as de 01/07 em diante (54), o mesmo período do Analytics; as 96 anteriores, de set/2025 a jun/2026, ficam fora porque não têm visitantes para comparar. Estágios com o nome do GoHighLevel; a ordem Initial Contact, Consultation &amp; Quote, Proposal Sent, Service Delivery é a que assumimos, a confirmar com o time comercial. “Ativas” = esses quatro estágios; Not Qualified e Jobs Opening ficam de fora. A origem da sessão só passou a ser gravada no CRM em 01/09: antes disso, o canal vem do campo de origem do formulário. Amostra pequena: leia a direção, não a taxa.</p>
+</div></section>
+
+<!-- ============ 2 · CORRIGIDO ============ -->
+<section class="band dk d2" id="corrigido"><div class="wrap">
+  <div class="eyebrow rv"><b>02</b>Encontrado e corrigido</div>
+  <h2 class="h2 rv">O que travava o funil, já resolvido</h2>
+  <p class="lead rv">O Search Console mostrava páginas descobertas e nunca indexadas. Achamos a causa e entregamos a correção.</p>
+  <div class="root rv">
+    <div class="big">43</div>
+    <p><b>de 67 páginas ok no Google, e 24 ainda pendentes</b> (Search Console, 18/11). Antes da correção o painel mostrava 43 “descobertas, ainda não indexadas”: o problema era <b>descoberta e confiança do domínio</b>, não conteúdo, schema ou links internos.</p>
+  </div>
+  <div class="fix">
+    <div class="fx rv d1"><div class="before">Versão corrigida do site pronta, mas fora do ar</div><div class="arrow"></div><div class="after">Publicada em 11/11, com 67 URLs no sitemap</div><span class="chip done">Resolvido</span></div>
+    <div class="fx rv d2"><div class="before">/about e /reviews devolviam 404</div><div class="arrow"></div><div class="after">No ar, com 20 reviews reais na página</div><span class="chip done">Resolvido</span></div>
+    <div class="fx rv d3"><div class="before">Entidade fragmentada: 2 JSON-LD e 4 nomes</div><div class="arrow"></div><div class="after">Entidade única por página, ligada a GBP, LinkedIn e Yelp</div><span class="chip done">Resolvido</span></div>
+    <div class="fx rv d1"><div class="before">Bing devolvia 10 de 65 URLs</div><div class="arrow"></div><div class="after">IndexNow: primeiro envio das 67 URLs feito (resposta 202); falta a chave validada e o envio automático</div><span class="chip val">Em implementação</span></div>
+    <div class="fx rv d2"><div class="before">Causa raiz desconhecida</div><div class="arrow"></div><div class="after">Diagnóstico fechado: descoberta e confiança do domínio</div><span class="chip done">Resolvido</span></div>
+    <div class="fx rv d3"><div class="before">24 páginas ainda pendentes no Google</div><div class="arrow"></div><div class="after">43 de 67 já ok; as 24 restantes seguem em validação no Search Console</div><span class="chip val">Em validação</span></div>
+  </div>
+  <p class="note">Próximo passo da distribuição: pedir indexação das 10 money pages, confirmar os 301 de www e insights e fechar as Soft 404 restantes. Fontes: Search Console, Bing Webmaster e auditoria AIO/GEO de 11/11/2026.</p>
+</div></section>
+
+<!-- ============ 3 · CANAIS ============ -->
+<section class="band lt" id="canais"><div class="wrap">
+  <div class="eyebrow rv"><b>03</b>Canais</div>
+  <h2 class="h2 rv">Cada canal tem um papel no funil</h2>
+  <p class="lead rv">Descoberta, decisão e captura trabalham juntas. Primeiro o comportamento de cada canal no Analytics, depois os números de cada plataforma.</p>
+  <div class="dx-sel rv"><div class="dx-chips" data-dx></div><div class="dx-per" data-per><button type="button" data-p="a" aria-pressed="true">Jul a 17/11 · todo o Analytics</button><button type="button" data-p="s" aria-pressed="false">Desde 01/09</button></div></div>
+  <div class="dx-tb rv" id="qtb"></div>
+  <p class="note">Tempo e sessões engajadas são médias ponderadas pelos visitantes. “Outros” inclui ferramentas da equipe (Tag Assistant, Ekyte, Lovable, GoHighLevel) e referrals pequenos. Clique numa linha para filtrar a página.</p>
+  <div class="ch">
+    <div class="cc dark w3 rv d1"><span class="role">Captura · Fundo</span><h3>Bing Ads</h3><div class="big">2</div><div class="cap">leads B2B de Office em 14 dias, vindos do Ad Group 2, na busca, de Manhattan</div><div class="mini"><span class="pill"><b>3,85%</b> CTR de busca</span><span class="pill"><b>US$ 2,11</b> por clique</span><span class="pill"><b>US$ 187</b> em 30 dias</span></div></div>
+    <div class="cc w3 rv d2"><span class="role">Descoberta · Topo e meio</span><h3>Google orgânico</h3><div class="big">4,2</div><div class="cap">posição média em 6 meses, com 7,23 mil impressões e 530 queries. A marca converte a 6,3% de CTR.</div><div class="mini"><span class="pill"><b>59</b> cliques</span><span class="pill"><b>1</b> lead orgânico em nov</span><span class="pill"><b>0,8%</b> CTR (5 a 10x abaixo do esperado)</span></div></div>
+    <div class="cc rv d1"><span class="role">Decisão · Meio</span><h3>Google Maps</h3><div class="big">69%</div><div class="cap">dos pontos no top 3 a 1 milha em “commercial office cleaning service”.</div><div class="mini"><span class="pill"><b>5,0★</b> 43 reviews</span></div></div>
+    <div class="cc rv d2"><span class="role">Descoberta · Topo</span><h3>IA e GEO</h3><div class="big">0/10</div><div class="cap">prompts com menção à marca no baseline de 14/10. O Bing indexa 10 de 65 URLs.</div><div class="mini"><span class="pill"><b>2,1</b> posição da marca no Google</span></div></div>
+    <div class="cc rv d3"><span class="role">Teste · Topo e meio</span><h3>ChatGPT Ads</h3><div class="big">US$ 100</div><div class="cap">de teto no piloto, só Office, depois do gate do Bing. Sem histórico na conta.</div><div class="mini"><span class="pill"><b>Pausa</b> em US$ 75</span></div></div>
+  </div>
+  <p class="note">Fontes: Google Analytics 4 (01/07 a 17/11), export de oportunidades do GoHighLevel (18/11), Microsoft Advertising, Search Console e scans do LocalSEO. Os números de Bing e Search Console têm janelas diferentes, indicadas na seção de evolução.</p>
+</div></section>
+
+<!-- ============ 4 · LEADS ============ -->
+<section class="band dk d2" id="leads"><div class="wrap">
+  <div class="eyebrow rv"><b>04</b>Leads</div>
+  <h2 class="h2 rv">O que o CRM fez com cada lead</h2>
+  <p class="lead rv">As oportunidades do CRM, no mesmo período do funil, classificadas por origem e por estágio no GoHighLevel. O volume não conta a história sozinho.</p>
+  <div class="dx-ins">
+    <div class="dx-card rv d1" id="lc1"></div>
+    <div class="dx-card rv d2" id="lc2"></div>
+    <div class="dx-card gd rv d3"><div class="v">US$ 2.200</div><p>de contrato recorrente em Service Delivery: o melhor lead do histórico (jan/2026). Veio do ChatGPT, de uma busca feita em Londres, graças ao SEO com schema markup e FAQ simples, quando ser citado pela IA ainda era oceano azul.</p></div>
+    <div class="dx-card rv d4" id="lc4"></div>
+  </div>
+  <div class="dx-sel rv"><div class="dx-chips" data-dx></div><div class="dx-per" data-per><button type="button" data-p="a" aria-pressed="true">Jul a 17/11 · todo o Analytics</button><button type="button" data-p="s" aria-pressed="false">Desde 01/09</button></div></div>
+  <div class="dx-mx rv" id="mx"></div>
+  <p class="dx-abbr">IC Initial Contact · C&amp;Q Consultation &amp; Quote · PS Proposal Sent · SD Service Delivery · NQ Not Qualified · JO Jobs Opening</p>
+  <div class="dx-lh rv"><h3>As oportunidades, uma a uma</h3><span id="lcount"></span></div>
+  <div class="dx-lt rv" id="ltb"></div>
+  <button type="button" class="dx-more" id="lmore" hidden>Ver todas</button>
+  <p class="note">Sem nome, e-mail ou telefone: só data, origem, campanha e estágio. Os registros de teste e os contatos repetidos ficaram de fora. Jobs Opening reúne pessoas que procuravam vaga, e não o serviço (leitura pelos motivos registrados nos leads do Meta). Not Qualified e Jobs Opening ficam fora do funil comercial. Os leads de novembro ainda estão em triagem inicial, então a taxa de “ativas” deve cair quando forem classificados. O CRM guarda 96 oportunidades anteriores a jul/2026, fora desta visão porque o Analytics não existia. O melhor lead do histórico veio do ChatGPT em jan/2026, antes de existir rastreio: é a prova de que a busca por IA converte e o argumento para medir a origem de cada oportunidade daqui para a frente.</p>
+</div></section>
+
+<!-- ============ 4 · EVOLUÇÃO ============ -->
+<section class="band dk" id="evolucao"><div class="wrap">
+  <div class="eyebrow rv"><b>05</b>Evolução</div>
+  <h2 class="h2 rv">De onde viemos até aqui</h2>
+  <p class="lead rv">A retomada em outubro trocou volume por eficiência. O custo por conversão no Bing caiu 90%.</p>
+  <div class="tl">
+    <div class="tn rv d1"><div class="d">Jan/26</div><h3>Planning inicial</h3><p>Estratégia de mídia, SEO e metas do ano.</p></div>
+    <div class="tn rv d2"><div class="d">Jun/26</div><h3>Fundação</h3><p>65 URLs, 1.656 links internos, Search Console verificado. Bing e Meta no ar.</p></div>
+    <div class="tn rv d3"><div class="d">Out/26</div><h3>Retomada</h3><p>Retrofit AIO/GEO, auditoria de NAP e scan de mapas (19–20/10).</p></div>
+    <div class="tn rv d4"><div class="d">03/11</div><h3>Auditoria Bing</h3><p>Diagnóstico: 76% do search fora do alvo e 10 de 65 URLs indexadas.</p></div>
+    <div class="tn rv d5"><div class="d">11/11</div><h3>Publicação</h3><p>Site corrigido no ar, 67 URLs no sitemap, IndexNow enviado.</p></div>
+    <div class="tn now rv d5"><div class="d">17/11</div><h3>Leads reais</h3><p>3 leads B2B em 15 dias, 2 deles pagos, do Office em Manhattan.</p></div>
+  </div>
+  <div class="dx-sel rv"><div class="dx-chips" data-dx></div><div class="dx-per" data-per><button type="button" data-p="a" aria-pressed="true">Jul a 17/11 · todo o Analytics</button><button type="button" data-p="s" aria-pressed="false">Desde 01/09</button></div></div>
+  <div class="dx-ch">
+    <div class="dx-box rv d1"><h4>Visitantes por mês · Analytics</h4><div class="dx-bars" id="mcA"></div><div class="dx-leg" id="legA"></div></div>
+    <div class="dx-box rv d2"><h4>Oportunidades por mês · CRM</h4><div class="dx-bars" id="mcB"></div><div class="dx-leg" id="legB"></div></div>
+  </div>
+  <div class="dx-story rv">
+    <div><b>295 → 0</b><span>Em setembro, 295 visitas do Bing não geraram nenhuma oportunidade.</span></div>
+    <div><b>165 → 4</b><span>Em outubro e novembro, 165 visitas do Bing geraram 4, três ainda ativas.</span></div>
+    <div id="st3"></div>
+  </div>
+    <div class="dx-val rv">
+    <div class="dv-top"><span class="k">Valor gerado pelas oportunidades</span><h3>Quanto isso já virou em dólares</h3><p>Todo o histórico do CRM, sem filtro de período: valor acumulado não cabe num recorte.</p></div>
+    <div class="dv-grid">
+      <div class="dv-stats" id="dvs"></div>
+      <div class="dv-chart"><h4>Valor acumulado · jan a nov/2026</h4><div class="dx-bars" id="dvc"></div><div class="dx-leg" id="dvl"></div></div>
+    </div>
+    <p class="dv-note" id="dvn"></p>
+  </div>
+  
+  <p class="note">Novembro tem 17 dias: o Bing foi de 24 para 4 visitantes por dia, queda de 82% no ritmo diário contra agosto. Visitantes e oportunidades usam o mesmo período, escolhido no seletor. O tráfego direto de novembro (474 visitantes, 2 s de engajamento) tem padrão típico de acesso automatizado e será filtrado.</p>
+  <div class="ba">
+    <div class="bm rv d1"><h4>Custo por conversão · Bing</h4>
+      <div class="row"><span>Jun/26</span><i class="a" style="width:100%"></i><span>US$ 896</span></div>
+      <div class="row"><span>Out–Nov/26</span><i class="b" style="width:10.4%"></i><span>US$ 93</span></div>
+      <span class="delta">▼ 90%</span></div>
+    <div class="bm rv d2"><h4>Gasto na rede de display · Bing</h4>
+      <div class="row"><span>Jun/26</span><i class="a" style="width:54.7%"></i><span>54,7%</span></div>
+      <div class="row"><span>Out–Nov/26</span><i class="b" style="width:23.2%"></i><span>23,2%</span></div>
+      <span class="delta">▼ 31 pontos percentuais</span></div>
+    <div class="bm rv d3"><h4>CTR geral · Bing</h4>
+      <div class="row"><span>Jun/26</span><i class="a" style="width:51.4%"></i><span>0,54%</span></div>
+      <div class="row"><span>Out–Nov/26</span><i class="b" style="width:100%"></i><span>1,05%</span></div>
+      <span class="delta">▲ 94%</span></div>
+    <div class="bm rv d4"><h4>Optimization Score · Bing</h4>
+      <div class="row"><span>Jun/26</span><i class="a" style="width:79.8%"></i><span>24,1%</span></div>
+      <div class="row"><span>Out–Nov/26</span><i class="b" style="width:100%"></i><span>30,2%</span></div>
+      <span class="delta">▲ 6 pontos percentuais</span></div>
+  </div>
+  <p class="note">Comparação entre 31/05–29/06 (1 conversão, US$ 895,65) e 04/10–02/11 (2 conversões, US$ 186,59). Amostras pequenas: o custo por conversão ilustra a direção, não é uma taxa estável. O score de 30,2% ainda é baixo, o que deixa margem de otimização.</p>
+</div></section>
+
+<!-- ============ 5 · LOCAL SEO ============ -->
+<section class="band lt" id="local"><div class="wrap">
+  <div class="eyebrow rv"><b>06</b>Local SEO · mapas</div>
+  <h2 class="h2 rv">Dominamos 1 milha. Falta o anel de 2.</h2>
+  <p class="lead rv">Cada círculo é um ponto onde pesquisamos no Google Maps. Verde está no top 3. Os mapas são do scan real de 20/10/2026.</p>
+  <div class="mapgrid">
+    <div class="mp rv d1"><div class="top"><h3>Raio de 1 milha</h3><span class="gr">grade 7×7</span></div><div class="q">“commercial office cleaning service”</div>
+      <div class="hm n7" role="img" aria-label="Mapa de calor 7x7: 34 pontos no top 3, 15 entre 4 e 10, 0 entre 11 e 20, 0 acima de 20, 0 sem ranking"><span class="y"></span><span class="y"></span><span class="g"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="g"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="g"></span><span class="y"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g me"></span><span class="g"></span><span class="g"></span><span class="y"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="y"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="y"></span></div>
+      <div class="mstats"><div class="ms"><b>2.7</b><span>posição média</span></div><div class="ms"><b>69%</b><span>no top 3</span></div><div class="ms"><b>100%</b><span>no top 10</span></div></div></div>
+    <div class="mp rv d2"><div class="top"><h3>Raio de 2 milhas</h3><span class="gr">grade 9×9</span></div><div class="q">“commercial office cleaning service”</div>
+      <div class="hm n9" role="img" aria-label="Mapa de calor 9x9: 11 pontos no top 3, 19 entre 4 e 10, 0 entre 11 e 20, 0 acima de 20, 51 sem ranking"><span class="n"></span><span class="n"></span><span class="n"></span><span class="n"></span><span class="n"></span><span class="n"></span><span class="n"></span><span class="n"></span><span class="n"></span><span class="n"></span><span class="n"></span><span class="n"></span><span class="n"></span><span class="n"></span><span class="n"></span><span class="n"></span><span class="n"></span><span class="n"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="n"></span><span class="n"></span><span class="n"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="n"></span><span class="n"></span><span class="n"></span><span class="y"></span><span class="y"></span><span class="g"></span><span class="g"></span><span class="g me"></span><span class="g"></span><span class="n"></span><span class="n"></span><span class="n"></span><span class="y"></span><span class="y"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="n"></span><span class="n"></span><span class="n"></span><span class="y"></span><span class="y"></span><span class="g"></span><span class="y"></span><span class="g"></span><span class="g"></span><span class="n"></span><span class="n"></span><span class="n"></span><span class="n"></span><span class="n"></span><span class="n"></span><span class="n"></span><span class="n"></span><span class="n"></span><span class="n"></span><span class="n"></span><span class="n"></span><span class="n"></span><span class="n"></span><span class="n"></span><span class="n"></span><span class="n"></span><span class="n"></span><span class="n"></span><span class="n"></span><span class="n"></span></div>
+      <div class="mstats"><div class="ms"><b>4.1</b><span>posição média</span></div><div class="ms"><b>14%</b><span>no top 3</span></div><div class="ms"><b>63%</b><span>sem ranking</span></div></div></div>
+  </div>
+  <div class="legend rv"><span><i style="background:var(--g-top)"></i>posições 1 a 3</span><span><i style="background:var(--g-mid)"></i>4 a 10</span><span><i style="background:var(--g-low)"></i>11 a 20</span><span><i style="background:var(--g-far)"></i>acima de 20</span><span><i style="background:#D9D6CE;border:1px solid #BDB8AB"></i>não ranqueado</span><span><i style="border:2px solid var(--gold);background:transparent"></i>endereço da Premium</span></div>
+  <div class="insight rv"><b>Não é falta de review.</b> Glen Ridge (5 reviews) e DSY (2 reviews) ocupam o top 3 em pontos onde a Premium não aparece, com 43 reviews. O que decide o anel é categoria certa no Google Business, página da cidade e sinal de proximidade.</div>
+
+  <div class="mini4">
+    <div class="mm rv"><h4>Commercial office cleaning service</h4><div class="hm n7" role="img" aria-label="Mapa de calor 7x7: 34 pontos no top 3, 15 entre 4 e 10, 0 entre 11 e 20, 0 acima de 20, 0 sem ranking"><span class="y"></span><span class="y"></span><span class="g"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="g"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="g"></span><span class="y"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g me"></span><span class="g"></span><span class="g"></span><span class="y"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="y"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="y"></span></div><div class="kv"><span>posição média</span><b>2.7</b></div><div class="kv"><span>top 3</span><b>69%</b></div></div>
+    <div class="mm rv"><h4>Office cleaning services</h4><div class="hm n7" role="img" aria-label="Mapa de calor 7x7: 13 pontos no top 3, 31 entre 4 e 10, 5 entre 11 e 20, 0 acima de 20, 0 sem ranking"><span class="o"></span><span class="o"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="o"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="g"></span><span class="g"></span><span class="g me"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="o"></span><span class="o"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="y"></span></div><div class="kv"><span>posição média</span><b>5.9</b></div><div class="kv"><span>top 3</span><b>27%</b></div></div>
+    <div class="mm rv"><h4>Commercial cleaning companies</h4><div class="hm n7" role="img" aria-label="Mapa de calor 7x7: 13 pontos no top 3, 22 entre 4 e 10, 8 entre 11 e 20, 0 acima de 20, 6 sem ranking"><span class="o"></span><span class="o"></span><span class="o"></span><span class="o"></span><span class="o"></span><span class="n"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="n"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="g"></span><span class="n"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="g"></span><span class="g me"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="y"></span><span class="y"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="y"></span><span class="o"></span><span class="o"></span><span class="g"></span><span class="n"></span><span class="n"></span><span class="o"></span><span class="n"></span></div><div class="kv"><span>posição média</span><b>6.2</b></div><div class="kv"><span>top 3</span><b>27%</b></div></div>
+    <div class="mm rv"><h4>Commercial cleaners near me</h4><div class="hm n7" role="img" aria-label="Mapa de calor 7x7: 13 pontos no top 3, 19 entre 4 e 10, 13 entre 11 e 20, 4 acima de 20, 0 sem ranking"><span class="r"></span><span class="o"></span><span class="o"></span><span class="o"></span><span class="r"></span><span class="o"></span><span class="o"></span><span class="o"></span><span class="o"></span><span class="y"></span><span class="o"></span><span class="o"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="g"></span><span class="y"></span><span class="y"></span><span class="y"></span><span class="o"></span><span class="y"></span><span class="g"></span><span class="g me"></span><span class="y"></span><span class="g"></span><span class="y"></span><span class="o"></span><span class="y"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="y"></span><span class="o"></span><span class="y"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="y"></span><span class="r"></span><span class="r"></span><span class="y"></span><span class="g"></span><span class="y"></span><span class="y"></span><span class="o"></span></div><div class="kv"><span>posição média</span><b>9.6</b></div><div class="kv"><span>top 3</span><b>27%</b></div></div>
+  </div>
+  <p class="note" style="margin-top:12px">Os quatro termos a 1 milha. Quanto mais genérica a busca, mais o território de Skyline e Office &amp; Commercial Cleaning pesa.</p>
+
+  <div class="comp rv">
+    <div><h3>Quem disputa o top 3</h3><p>Parcela de pontos no top 3, em “commercial office cleaning service”, a 1 milha. A Premium lidera, e dois concorrentes estão a poucos pontos.</p></div>
+    <div class="cb"><div class="me"><span>Premium Cleaning Services</span><i style="width:100%"></i><b>69%</b><em>43 reviews</em></div><div class=""><span>Office & Commercial Cleaning</span><i style="width:97%"></i><b>67%</b><em>sem reviews</em></div><div class=""><span>One Concept Facility Solutions</span><i style="width:80%"></i><b>55%</b><em>21 reviews</em></div><div class=""><span>Newark Cleaning Services LLC</span><i style="width:48%"></i><b>33%</b><em>29 reviews</em></div><div class=""><span>Skyline Cleaning Services LLC.</span><i style="width:42%"></i><b>29%</b><em>49 reviews</em></div><div class=""><span>Zhannas Cleaning</span><i style="width:12%"></i><b>8%</b><em>14 reviews</em></div></div>
+  </div>
+
+  <div class="ring4">
+    <div class="rg rv d1"><div class="n">01</div><h4>Google Business em ordem</h4><p>Categoria primária e secundárias, serviços, 10 Q&amp;A com perguntas reais, 1 post por semana, fotos novas.</p></div>
+    <div class="rg rv d2"><div class="n">02</div><h4>Uma página por cidade</h4><p>12 cidades do anel, cada uma com resposta direta, prova local e 3 links para as vizinhas.</p></div>
+    <div class="rg rv d3"><div class="n">03</div><h4>Reviews no fluxo do serviço</h4><p>Pedido de avaliação automático após cada serviço. Meta: de 43 para 55 reviews em 30 dias.</p></div>
+    <div class="rg rv d4"><div class="n">04</div><h4>NAP e citações</h4><p>16 listagens auditadas: 6 corretas, 3 a corrigir, 1 a reivindicar e pelo menos 4 a criar (BBB, Angi, Clutch e outros).</p></div>
+  </div>
+  <p class="note">Meta do Anel de Ferro: a cada 14 dias refazer o scan 9×9 de 2 milhas, nos mesmos 4 termos, e derrubar os pontos sem ranking de cerca de 50 para menos de 10 em 30 dias. Nos três scans de 2 milhas, de 63% a 65% dos pontos estão sem ranking.</p>
+</div></section>
+
+<!-- ============ 6 · SEO · AIO · GEO ============ -->
+<section class="band dk d2" id="aio"><div class="wrap">
+  <div class="eyebrow rv"><b>07</b>SEO · AIO · GEO</div>
+  <h2 class="h2 rv">Três camadas, uma ordem de ataque</h2>
+  <p class="lead rv">Primeiro ser lido, depois ser reconhecido, por fim ser a resposta. Pular uma camada desperdiça a seguinte.</p>
+  <div class="layers">
+    <div class="ly rv d1"><div class="no">1</div><h3>Ser lido</h3><div class="m2"><div><b>43 de 67</b><span>Google: 43 ok e 24 ainda pendentes</span></div><div><b>10 de 65</b><span>Bing: URLs no índice</span></div></div><div class="ix"><b>Implementar o <a href="https://www.indexnow.org/documentation" target="_blank" rel="noopener">IndexNow</a></b><p>É um protocolo aberto que avisa os buscadores participantes, como o Bing, no momento em que uma página é publicada ou muda, sem esperar o rastreio.</p></div><ul><li>Chave publicada no site e envio automático a cada publicação</li><li>Google: sitemap e inspeção de URL nas 24 pendentes</li><li>301 do host antigo e do www</li></ul></div>
+    <div class="ly rv d2"><div class="no">2</div><h3>Ser reconhecido</h3><div class="m">43 reviews<small>contra 592 e 734 dos maiores concorrentes</small></div><ul><li>Entidade única em todo o site</li><li>Yelp, BBB, Clutch, Angi</li><li>Listas “best of NJ” e Reddit</li></ul></div>
+    <div class="ly rv d3"><div class="no">3</div><h3>Ser a resposta</h3><div class="m">0 de 10<small>prompts com a marca citada, no baseline de 14/10</small></div><ul><li>Painel de 20 prompts, 60% locais</li><li>Respostas diretas citáveis</li><li>Estudo próprio de prompts de IA</li></ul></div>
+  </div>
+  <div class="scores">
+    <div class="sb rv d1"><div class="dial"><svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="62" fill="none" stroke="#2A251C" stroke-width="12"/><circle cx="75" cy="75" r="62" fill="none" stroke="url(#gd)" stroke-width="12" stroke-linecap="round" stroke-dasharray="389.6" stroke-dashoffset="229.8"/><defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9A96E"/><stop offset="1" stop-color="#E50914"/></linearGradient></defs></svg><b>41<small>GOOGLE</small></b></div><div><h4>Google · Search, AIO e Gemini</h4><div class="sbar"><span>Indexação</span><i class="" style="width:75%"></i><b>75</b></div><div class="sbar"><span>Local</span><i class="" style="width:60%"></i><b>60</b></div><div class="sbar"><span>Entidade</span><i class="bad" style="width:35%"></i><b>35</b></div><div class="sbar"><span>Autoridade</span><i class="bad" style="width:25%"></i><b>25</b></div><div class="sbar"><span>Medição</span><i class="bad" style="width:20%"></i><b>20</b></div><div class="sbar"><span>Snippet e CTR</span><i class="bad" style="width:15%"></i><b>15</b></div></div></div>
+    <div class="sb rv d2"><div class="dial"><svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="62" fill="none" stroke="#2A251C" stroke-width="12"/><circle cx="75" cy="75" r="62" fill="none" stroke="url(#gd)" stroke-width="12" stroke-linecap="round" stroke-dasharray="389.6" stroke-dashoffset="237.6"/><defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9A96E"/><stop offset="1" stop-color="#E50914"/></linearGradient></defs></svg><b>39<small>BING</small></b></div><div><h4>Bing · ChatGPT Search e Copilot</h4><div class="sbar"><span>On-page AEO</span><i class="" style="width:92%"></i><b>92</b></div><div class="sbar"><span>Conteúdo</span><i class="" style="width:72%"></i><b>72</b></div><div class="sbar"><span>Entidade</span><i class="bad" style="width:35%"></i><b>35</b></div><div class="sbar"><span>Mensuração</span><i class="bad" style="width:30%"></i><b>30</b></div><div class="sbar"><span>Prova externa</span><i class="bad" style="width:25%"></i><b>25</b></div><div class="sbar"><span>Indexação</span><i class="bad" style="width:15%"></i><b>15</b></div></div></div>
+  </div>
+  <div class="play">
+    <div class="pb rv d1"><div class="k">Google</div><h4>Recuperar o clique</h4><div class="ev"><b>“commercial cleaning newark”:</b> 201 impressões, posição 1,6 e zero clique.</div><ul><li>Reescrever títulos e descrições das queries nas posições 1 a 5</li><li>Comparar 28 dias antes e depois da publicação</li></ul></div>
+    <div class="pb rv d2"><div class="k">Bing e ChatGPT Search</div><h4>Existir no índice</h4><div class="ev"><b>O Bing alimenta o ChatGPT e o Copilot.</b> Fora do índice, a marca não entra na resposta.</div><ul><li>URL Inspection nas páginas-alvo</li><li>IndexNow: chave no site e envio a cada publicação</li></ul></div>
+    <div class="pb rv d3"><div class="k">IA e GEO</div><h4>Medir o alvo certo</h4><div class="ev"><b>0% mede prompts nacionais</b> que uma empresa local não vence.</div><ul><li>12 prompts locais, 6 de segmento, 2 de marca</li><li>Google e ChatGPT medidos separados</li></ul></div>
+  </div>
+  <p class="note">Placar de partida da auditoria AIO/GEO de 11/11/2026: Google 41 de 100, Bing 39 de 100. O ponto fraco do Google é o snippet (15); o do Bing é a indexação (15).</p>
+</div></section>
+
+<!-- ============ 7 · MÍDIA ============ -->
+<section class="band lt" id="midia"><div class="wrap">
+  <div class="eyebrow rv"><b>08</b>Mídia paga</div>
+  <h2 class="h2 rv">Quatro fases, critério antes do dinheiro</h2>
+  <p class="lead rv">O risco da primeira etapa é de US$ 300: US$ 200 no Bing e US$ 100 no piloto de ChatGPT Ads. A verba avança só quando o número da fase anterior aparece.</p>
+  <div class="ph">
+    <div class="pc s1 rv d1"><div class="n">0</div><h3>Preparação</h3><div class="u"><small>gasto</small>US$ 0</div><div class="g">Funil testado no GoHighLevel e correções do Bing aplicadas.</div></div>
+    <div class="pc s2 rv d2"><div class="n">1</div><h3>Bing corrigido</h3><div class="u"><small>até</small>US$ 200</div><div class="g">Fora do alvo abaixo de 30% e 1 lead B2B válido, ou CPL válido até US$ 200.</div></div>
+    <div class="pc s3 rv d3"><div class="n">2</div><h3>ChatGPT Ads, piloto só Office</h3><div class="u"><small>até</small>US$ 100</div><div class="g">Pausa em US$ 75 sem clique qualificado, ou CPC acima de US$ 6.</div></div>
+    <div class="pc s4 rv d4"><div class="n">3</div><h3>Decisão</h3><div class="u"><small>até</small>US$ 400</div><div class="g">1 proposta de lead pago, CPL válido até US$ 200 e funil rastreado.</div></div>
+  </div>
+  <div class="gauge rv">
+    <h3>Régua do ChatGPT Ads: aprender com teto</h3><p>Só Office, NJ e Manhattan, fotos reais. O objetivo é medir alcance, CTR e qualidade do clique, não volume de lead.</p>
+    <div class="gtrack">
+      <div class="gm up" style="left:0"><span style="transform:none;left:0">US$ 0<small>começa</small></span></div>
+      <div class="gm dn" style="left:75%"><span>US$ 75<small>pausa sem clique qualificado</small></span></div>
+      <div class="gm up" style="left:100%"><span style="transform:translateX(-100%);left:auto;right:0;text-align:right">US$ 100<small>teto do piloto: encerra sem lead B2B válido</small></span></div>
+    </div>
+  </div>
+  <div class="bonus rv"><div class="v">US$ 500 <small>+ US$ 500 de bônus</small></div><p><b>Bônus da OpenAI:</b> a conta ganhou um crédito que devolve US$ 500 em mídia de ChatGPT Ads se gastarmos US$ 500. O piloto é de US$ 100, bem abaixo disso, então o bônus <b>não muda os critérios de parada</b>: só chegamos aos US$ 500 se os gates liberarem. Condições e prazo do bônus: confirmar no Ads Manager.</p></div>
+  <div class="dx-hist rv">
+    <h3>O que os dados já mostram, sem promessa</h3>
+    <div class="callout">
+      <div class="cl"><div class="v">460 → 4</div><div class="t">visitantes do Bing para oportunidades, desde 01/09: 0,9%.</div></div>
+      <div class="cl"><div class="v">3 de 4</div><div class="t">dessas oportunidades seguem ativas no funil, uma já em Service Delivery.</div></div>
+      <div class="cl hl"><div class="v">Sem meta</div><div class="t">O simulador do funil usa só taxas já medidas. A meta de contratos sai da taxa de fechamento real, definida na call.</div></div>
+    </div>
+  </div>
+  <div class="scope rv"><div class="ic">!</div><div><b>Fora da vitrine até o seguro confirmar:</b> hood, exaustão, grease trap e anúncios de restaurante. Voltam com a lista de serviços cobertos pela apólice, assinada pelo cliente.</div></div>
+  <p class="note">Não fixamos meta de contratos antes de ter a taxa de fechamento real do GoHighLevel. A taxa de visita para oportunidade do Bing vem de 4 oportunidades, uma amostra pequena. Ticket, margem e fee V4 serão fechados no check-in; o fee entra no CAC.</p>
+</div></section>
+
+<!-- ============ 8 · MERCADO ============ -->
+<section class="band lt" id="mercado"><div class="wrap">
+  <div class="eyebrow rv"><b>09</b>Inteligência de mercado</div>
+  <h2 class="h2 rv">Cada decisão, com dado, mercado e concorrente</h2>
+  <p class="lead rv">Não escolhemos canal por costume. Cruzamos o que os nossos números dizem com para onde o mercado vai e com o que quem disputa a mesma conta está fazendo.</p>
+  <div class="mx">
+    <div class="mxh"><span>O que os dados dizem</span><span>Para onde o mercado vai</span><span>O que o concorrente faz</span><span>Nossa decisão</span></div>
+    <div class="mxr rv"><div class="mxt">Mídia de captura<i>Bing</i></div><div class="mxc" data-l="O que os dados dizem"><b>CPC de US$ 2,11</b> no Bing. Os 2 leads B2B pagos vieram do Office.</div><div class="mxc" data-l="Para onde o mercado vai">Mercado maduro, perto de 2% ao ano. Ganha quem <b>captura a demanda que já existe</b>.</div><div class="mxc" data-l="O que o concorrente faz">O leilão é de marketplaces (Thumbtack 12%, Angi 8%) e da ABM (10%). A Premium tem <b>21,5%</b> de share.</div><div class="mxc dec" data-l="Nossa decisão"><b>Bing primeiro</b>, protegendo o Office. Google Ads fora: CPC de US$ 6,50 a 30.</div></div><div class="mxr rv"><div class="mxt">Mídia nova<i>ChatGPT Ads</i></div><div class="mxc" data-l="O que os dados dizem">Marca em <b>10 de 65 URLs</b> do índice do Bing e em <b>0 de 10</b> respostas de IA.</div><div class="mxc" data-l="Para onde o mercado vai">A busca migra para IA e o ChatGPT abriu anúncios self-serve em 2026. Pilotos B2B iniciais <b>divergem</b>.</div><div class="mxc" data-l="O que o concorrente faz">Franquias dominam as respostas: <b>Jani-King em 40%</b> e Coverall em 30% dos prompts.</div><div class="mxc dec" data-l="Nossa decisão"><b>Teste curto só em Office</b>, piloto de US$ 100, com pausa em US$ 75. Aprender antes de escalar.</div></div><div class="mxr rv"><div class="mxt">Território local<i>Maps</i></div><div class="mxc" data-l="O que os dados dizem"><b>69% no top 3</b> a 1 milha. A 2 milhas, 63% dos pontos sem ranking.</div><div class="mxc" data-l="Para onde o mercado vai">Os mapas locais são de diretórios e empresas locais, <b>não de franquias</b>. É onde 43 reviews competem.</div><div class="mxc" data-l="O que o concorrente faz">Skyline lidera “commercial cleaning companies” (76%). Glen Ridge, com 5 reviews, ocupa pontos onde a Premium não existe.</div><div class="mxc dec" data-l="Nossa decisão"><b>Defender 1 milha e abrir 2</b>: categoria no Google Business, 12 páginas de cidade e reviews.</div></div><div class="mxr rv"><div class="mxt">Busca orgânica<i>SEO</i></div><div class="mxc" data-l="O que os dados dizem"><b>CTR de 0,8%</b> contra 4 a 8% esperado. “commercial cleaning newark”: posição 1,6 e zero clique.</div><div class="mxc" data-l="Para onde o mercado vai">Termo genérico é território de grandes: ServiceMaster tem <b>420 mil visitas por mês</b> e DA 43. A Premium, DA 5.</div><div class="mxc" data-l="O que o concorrente faz">ABM, Jani-King e ServiceMaster dominam o termo genérico nacional.</div><div class="mxc dec" data-l="Nossa decisão"><b>Não disputar o genérico.</b> Recuperar o clique onde já somos top 5 e atacar termos de baixa dificuldade.</div></div><div class="mxr rv"><div class="mxt">Resposta de IA<i>AIO · GEO</i></div><div class="mxc" data-l="O que os dados dizem">Das <b>95 URLs</b> que o ChatGPT citou no baseline, nenhuma é da Premium.</div><div class="mxc" data-l="Para onde o mercado vai">A IA cita páginas de <b>preço e custo</b>, de serviço por cidade e listas com ano.</div><div class="mxc" data-l="O que o concorrente faz">Quem aparece são franquias com muita corroboração externa: reviews, diretórios e listas.</div><div class="mxc dec" data-l="Nossa decisão"><b>Publicar nesses formatos</b> (já temos 2) e buscar prova externa: Yelp, BBB, Clutch e listas.</div></div><div class="mxr rv"><div class="mxt">Mensagem<i>Criativos</i></div><div class="mxc" data-l="O que os dados dizem">“25% Off” teve 8.003 impressões e <b>0,37% de CTR</b>. “Licensed &amp; Insured” chegou a 7,32%.</div><div class="mxc" data-l="Para onde o mercado vai">Salários pesam quase metade da receita do setor: o comprador teme <b>rotatividade e equipe instável</b>.</div><div class="mxc" data-l="O que o concorrente faz">Marketplaces competem por preço e lead barato.</div><div class="mxc dec" data-l="Nossa decisão"><b>Criativo de prova</b>: mesma equipe, app de checklist, 5,0 estrelas e 43 reviews. Sem desconto.</div></div>
+  </div>
+  <p class="note">Fontes: export do Microsoft Advertising e Auction Insight (04/10 a 02/11), Search Console, scans do LocalSEO (20/10), AISV de 14/10, Ubersuggest de 27/10, <a href="https://cmmonline.com/news/u-s-janitorial-services-market-projected-to-grow-nearly-2-in-2026" target="_blank" rel="noopener">CMM</a> e <a href="https://www.ibisworld.com/united-states/industry/janitorial-services/1496/" target="_blank" rel="noopener">IBISWorld</a> sobre o mercado. Resultados de ChatGPT Ads em B2B são relatos de agências, ainda anedóticos: um <a href="https://www.windmillstrategy.com/chatgpt-ads-b2b-industrial-manufacturing-pilot/" target="_blank" rel="noopener">piloto industrial</a> gastou US$ 1.470 sem conversão; um <a href="https://stubgroup.com/case-study/chatgpt-ads-case-study/" target="_blank" rel="noopener">caso de compliance</a> teve CPL de US$ 92 contra US$ 158 no Google. É por isso que o teste tem teto.</p>
+</div></section>
+
+<!-- ============ 9 · DÚVIDAS ============ -->
+<section class="band dk d2" id="duvidas"><div class="wrap">
+  <div class="eyebrow rv"><b>10</b>Respostas ao cliente</div>
+  <h2 class="h2 rv">As dúvidas de 16/11, uma a uma</h2>
+  <p class="lead rv">O cliente tinha razão em quase tudo. Aqui está o que mudou em cada ponto.</p>
+  <div class="qa"><div class="qc rv"><h4>Por que 50% da verba no ChatGPT Ads?</h4><p>Não havia evidência. O ChatGPT Ads agora é a <b>fase 2, só Office</b>, como piloto de US$ 100, com pausa em US$ 75.</p><span class="st a">Concordamos e corrigimos</span></div><div class="qc rv"><h4>De onde saiu “4 a 10 leads”?</h4><p>Era um cenário, não uma previsão. Agora o plano parte do que aconteceu: <b>4 oportunidades do Bing desde 01/09, 3 ativas</b>. Contratos só serão projetados com a taxa de fechamento real.</p><span class="st a">Concordamos e corrigimos</span></div><div class="qc rv"><h4>Por que 76% do gasto saiu do alvo?</h4><p>Das 82 negativas, <b>só 9 estavam aplicadas</b>. Foi higiene da conta, não mercado. As 91 novas estão prontas.</p><span class="st a">Causa achada</span></div><div class="qc rv"><h4>Faturamento não é lucro, e CAC não é CPL</h4><p>Concordamos. O retorno passa a ser por <b>margem de contribuição</b>, com o fee V4 dentro do CAC. Só usamos o ticket e a margem que vierem de vocês.</p><span class="st b">Planilha pronta</span></div><div class="qc rv"><h4>Como ligar lead a proposta e contrato?</h4><p>O <b>GoHighLevel</b> já grava origem e estágio nas 150 oportunidades, e campanha e palavra-chave nas mais recentes. Falta o <b>valor</b>: só 3 oportunidades têm.</p><span class="st b">A configurar na fase 0</span></div><div class="qc rv"><h4>E hood, grease e o seguro?</h4><p>Há exposição real em <b>25 de 67 páginas</b>. Fica pausado até a lista de serviços cobertos, assinada.</p><span class="st c">Pausado</span></div><div class="qc rv"><h4>Quanto investir para validar, e qual o mínimo?</h4><p>Até <b>US$ 300</b> nas fases 1 e 2 (US$ 200 no Bing e US$ 100 no piloto de ChatGPT Ads). O resto só com 1 proposta de lead pago, CPL válido até US$ 200 e funil rastreado.</p><span class="st a">Critério escrito</span></div><div class="qc rv"><h4>US$ 400 em 3 segmentos é suficiente?</h4><p>Não: dava cerca de US$ 130 por grupo. Por isso o piloto agora é de <b>US$ 100, só com Office</b>, que já converteu.</p><span class="st a">Concordamos e corrigimos</span></div><div class="qc rv"><h4>Os 24 artigos trouxeram resultado?</h4><p>Ainda não medimos resultado comercial, e dizemos isso. O Google já tem <b>43 de 67 páginas ok</b>; faltam 24 e o Bing está em 10 de 65.</p><span class="st b">Em validação</span></div></div>
+</div></section>
+
+<!-- ============ 10 · ROTEIRO ============ -->
+<section class="band lt" id="roteiro"><div class="wrap">
+  <div class="eyebrow rv"><b>11</b>Roteiro de 90 dias</div>
+  <h2 class="h2 rv">Treze semanas, um check-in por semana</h2>
+  <p class="lead rv">Cada barra é um trabalho em andamento. Cada losango é uma decisão que já tem critério escrito. O calendário se ajusta a cada check-in e depende dos gates.</p>
+  <div class="gtw rv"><div class="gt"><div class="gx"><div></div><div class="mth" style="grid-column:2 / span 4">Mês 1 · 17/11 a 14/12</div><div class="mth" style="grid-column:6 / span 4">Mês 2 · 15/12 a 11/01</div><div class="mth" style="grid-column:10 / span 5">Mês 3 · 12/01 a 15/02</div></div><div class="gx"><div></div><div class="wk" style="grid-column:2"><b>S1</b>17/11</div><div class="wk" style="grid-column:3"><b>S2</b>24/11</div><div class="wk" style="grid-column:4"><b>S3</b>01/12</div><div class="wk" style="grid-column:5"><b>S4</b>08/12</div><div class="wk" style="grid-column:6"><b>S5</b>15/12</div><div class="wk" style="grid-column:7"><b>S6</b>22/12</div><div class="wk" style="grid-column:8"><b>S7</b>29/12</div><div class="wk" style="grid-column:9"><b>S8</b>05/01</div><div class="wk" style="grid-column:10"><b>S9</b>12/01</div><div class="wk" style="grid-column:11"><b>S10</b>19/01</div><div class="wk" style="grid-column:12"><b>S11</b>26/01</div><div class="wk" style="grid-column:13"><b>S12</b>02/02</div><div class="wk" style="grid-column:14"><b>S13</b>09/02</div></div><div class="gx"><div class="gl" style="grid-column:1">Funil e CRM<small>GoHighLevel</small></div><div class="gb f" style="grid-column:2 / span 2">Funil no GHL · margem e fee</div><div class="gb f" style="grid-column:4 / span 2">Relatório semanal</div><div class="gb f" style="grid-column:6 / span 9">Custo por etapa · CAC com fee · margem real</div></div><div class="gx"><div class="gl" style="grid-column:1">Bing<small>captura</small></div><div class="gb b" style="grid-column:2 / span 1">Aplicar</div><div class="gb b" style="grid-column:3 / span 2">Fase 1 · até US$ 200</div><div class="gb b" style="grid-column:5 / span 3">Otimizar dispositivo e geo</div><div class="gb b" style="grid-column:8 / span 7">Escalar o que provou · teste de destino A/B</div></div><div class="gx"><div class="gl" style="grid-column:1">ChatGPT Ads<small>teste Office</small></div><div class="gb c" style="grid-column:2 / span 3">Preparar: pixel, fotos reais</div><div class="gb c" style="grid-column:5 / span 2">Fase 2 · US$ 100</div><div class="gb c" style="grid-column:7 / span 1">Leitura</div><div class="gb h" style="grid-column:8 / span 7">Fase 3 · só se o critério for atendido</div></div><div class="gx sep"><div class="gl" style="grid-column:1">SEO · AIO · GEO<small>descoberta</small></div><div class="gb s" style="grid-column:2 / span 2">IndexNow · 301 · sitemap</div><div class="gb s" style="grid-column:4 / span 2">Painel de 20 prompts</div><div class="gb s" style="grid-column:6 / span 4">Snippets nas posições 1 a 5</div><div class="gb s" style="grid-column:10 / span 5">Prova externa: Yelp, BBB, Clutch, listas</div></div><div class="gx"><div class="gl" style="grid-column:1">Google Business<small>local</small></div><div class="gb l" style="grid-column:2 / span 2">Categorias e Q&amp;A</div><div class="gb l" style="grid-column:4 / span 4">Reviews 43 → 55</div><div class="gb l" style="grid-column:8 / span 3">NAP: corrigir e criar</div><div class="gb l" style="grid-column:11 / span 4">Posts e fotos em rotina</div></div><div class="gx"><div class="gl" style="grid-column:1">Anel de 2 milhas<small>local</small></div><div class="gb l" style="grid-column:3 / span 10">12 páginas de cidade, em ondas</div><div class="gb l" style="grid-column:13 / span 2">Comparar scans</div></div><div class="gx"><div class="gl" style="grid-column:1">Re-scan de mapas<small>a cada 14 dias</small></div><div class="sc2" style="grid-column:4" title="scan"></div><div class="sc2" style="grid-column:6" title="scan"></div><div class="sc2" style="grid-column:8" title="scan"></div><div class="sc2" style="grid-column:10" title="scan"></div><div class="sc2" style="grid-column:12" title="scan"></div><div class="sc2" style="grid-column:14" title="scan"></div></div><div class="gx sep"><div class="gl" style="grid-column:1">Check-in semanal<small>decisão da semana</small></div><div class="dt" style="grid-column:2"></div><div class="dt" style="grid-column:3"></div><div class="dt" style="grid-column:4"></div><div class="gc" style="grid-column:5"><i class="gd"></i><span>Gate 1 · Bing</span></div><div class="dt" style="grid-column:6"></div><div class="gc" style="grid-column:7"><i class="gd"></i><span>Gate 2 · ChatGPT</span></div><div class="gc" style="grid-column:8"><i class="gd"></i><span>Decisão · Fase 3</span></div><div class="dt" style="grid-column:9"></div><div class="dt" style="grid-column:10"></div><div class="dt" style="grid-column:11"></div><div class="dt" style="grid-column:12"></div><div class="dt" style="grid-column:13"></div><div class="gc" style="grid-column:14"><i class="gd"></i><span>Revisão do trimestre</span></div></div></div></div>
+  <div class="rit rv"><b>Pauta fixa</b><span>Funil: leads, propostas, contratos</span><span>Mídia: gasto contra o teto</span><span>Índice: páginas lidas</span><span>Local: scan e reviews</span><span>Decisão da semana</span></div>
+  <div class="mons">
+    <div class="mo rv d1"><div class="k">Mês 1</div><h4>Preparar e provar</h4><div class="dts">17/11 a 14/12 · S1 a S4</div><ul><li>Funil medido de ponta a ponta</li><li>Bing corrigido e lendo o alvo certo</li><li>Piloto de ChatGPT Ads (US$ 100) em Office</li><li>IndexNow implementado e páginas-chave pedidas ao Google</li></ul><div class="gate"><b>Gate 1</b> na S4: Bing. <b>Gate 2</b> na S6.</div></div>
+    <div class="mo rv d2"><div class="k">Mês 2</div><h4>Decidir e distribuir</h4><div class="dts">15/12 a 11/01 · S5 a S8</div><ul><li>Decisão da fase 3, por critério</li><li>Páginas de cidade em ondas</li><li>Painel de 20 prompts com baseline</li><li>Segundo e terceiro scan de mapas comparados</li></ul><div class="gate"><b>Decisão</b> na S7: liberar ou segurar a verba.</div></div>
+    <div class="mo rv d3"><div class="k">Mês 3</div><h4>Escalar o que provou</h4><div class="dts">12/01 a 15/02 · S9 a S13</div><ul><li>Verba só nos canais com proposta</li><li>Prova externa publicada</li><li>Teste de destino do Office</li><li>Re-auditoria AIO/GEO e novo planning</li></ul><div class="gate"><b>Revisão</b> na S13: resultado do trimestre.</div></div>
+</div>
+  <p class="note">Semanas de feriado nos EUA (24/11, 22/12 e 29/12) podem ter check-in assíncrono. As datas são uma proposta a validar no primeiro check-in.</p>
+</div></section>
+
+<!-- ============ 11 · PRÓXIMOS ============ -->
+<section class="band dk" id="proximos"><div class="wrap">
+  <div class="eyebrow rv"><b>12</b>Próximos passos</div>
+  <h2 class="h2 rv">O que precisamos de vocês para a fase 0</h2>
+  <p class="lead rv">Com eles, medimos de ponta a ponta e liberamos a verba por critério.</p>
+  <div class="need">
+    <div class="nd rv d1"><div class="n">01</div><h4>Valor e fechamento no GoHighLevel</h4><p>O export de 150 oportunidades já está em mãos. Só 3 têm valor: faltam valor e data de fechamento nas demais.</p></div>
+    <div class="nd rv d2"><div class="n">02</div><h4>Ticket e margem reais</h4><p>Por vertical, ao menos Office.</p></div>
+    <div class="nd rv d3"><div class="n">03</div><h4>Lista do seguro</h4><p>Serviços cobertos, em apólice ou carta do corretor.</p></div>
+    <div class="nd rv d1"><div class="n">04</div><h4>Fotos reais</h4><p>Equipe, obras e prédios, no lugar de imagem de IA.</p></div>
+    <div class="nd rv d2"><div class="n">05</div><h4>Prova dos claims</h4><p>Retenção, tempo de mercado e a oferta de 25% off.</p></div>
+    <div class="nd rv d3"><div class="n">06</div><h4>Acessos e responsável</h4><p>Cloudflare, GTM e quem registra o funil no GHL.</p></div>
+  </div>
+  <div class="cta rv"><h3>Cada dólar com um critério e um número ao lado.</h3><p>Próximo passo: check-in para fechar ticket, margem, fee e a data de aplicação das correções do Bing.</p></div>
+</div></section>
+
+<footer class="foot"><div class="wrap">Account Planning estratégico · Premium Cleaning Services NJ &amp; NY · 18/11/2026 · Squad Prime · Fontes: Google Analytics 4 (01/07 a 17/11), oportunidades do GoHighLevel (18/11), scans LocalSEO de 19–20/10, Search Console, Microsoft Advertising e auditoria AIO/GEO de 11/11/2026.</div></footer>
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.14});
+  document.querySelectorAll('.rv,.fr').forEach(function(el){io.observe(el)});
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function on(){
+    var y=window.scrollY+140,cur=0;
+    secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});
+    links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    document.getElementById('pg').style.width=(h>0?window.scrollY/h*100:0)+'%';
+    var act=links[cur];if(act&&act.scrollIntoView&&window.innerWidth<980){var p=act.parentNode;p.scrollLeft=act.offsetLeft-20}
+  }
+  window.addEventListener('scroll',on,{passive:true});on();
+
+  /* ---------- dados reais: GA4 + GoHighLevel ---------- */
+  var D={"ga":{"2026-07":{"bing":{"u":151,"eng":42.5,"es":0.53},"dir":{"u":72,"eng":29.6,"es":0.71},"org":{"u":20,"eng":34.5,"es":0.6},"out":{"u":14,"eng":15.1,"es":0.36},"meta":{"u":11,"eng":3.9,"es":0.55},"ia":{"u":1,"eng":1.0,"es":1.0}},"2026-08":{"bing":{"u":744,"eng":55.8,"es":0.6},"dir":{"u":143,"eng":46.1,"es":0.48},"meta":{"u":30,"eng":7.7,"es":0.5},"org":{"u":20,"eng":102.7,"es":1.09},"out":{"u":16,"eng":43.5,"es":1.12},"ia":{"u":2,"eng":30.5,"es":1.0}},"2026-09":{"bing":{"u":295,"eng":30.4,"es":0.55},"dir":{"u":112,"eng":6.0,"es":0.28},"org":{"u":17,"eng":62.2,"es":1.18},"meta":{"u":22,"eng":4.1,"es":0.5},"out":{"u":10,"eng":20.9,"es":0.8},"ia":{"u":1,"eng":4.0,"es":1.0}},"2026-10":{"dir":{"u":236,"eng":8.4,"es":0.21},"bing":{"u":92,"eng":32.5,"es":0.56},"org":{"u":17,"eng":16.2,"es":0.65},"ia":{"u":5,"eng":9.8,"es":0.2},"meta":{"u":5,"eng":1.4,"es":0.2},"out":{"u":6,"eng":213.2,"es":0.5}},"2026-11":{"dir":{"u":474,"eng":2.2,"es":0.07},"bing":{"u":73,"eng":21.6,"es":0.47},"org":{"u":16,"eng":33.2,"es":0.88},"ia":{"u":7,"eng":130.0,"es":0.29},"out":{"u":3,"eng":130.7,"es":2.0},"meta":{"u":3,"eng":0.0,"es":0.0}}},"leads":[{"d":"2026-11-17","c":"bing","s":"ic","det":"Office Cleaning Nyc · Ad Group 2","val":0.0},{"d":"2026-11-09","c":"org","s":"ps","det":"Google · formulário do site","val":0.0},{"d":"2026-11-03","c":"bing","s":"ic","det":"Office Cleaning Near Me · Ad Group 2","val":0.0},{"d":"2026-10-29","c":"sem","s":"jo","det":"Cadastro manual no CRM","val":0.0},{"d":"2026-10-27","c":"bing","s":"jo","det":"Commercial Cleaning Services · Ad Group 1","val":0.0},{"d":"2026-10-07","c":"bing","s":"sd","det":"Commercial Cleaning Janitorial Services · Ad Group 1","val":0.0},{"d":"2026-09-21","c":"dir","s":"nq","det":"Formulário do site","val":0.0},{"d":"2026-09-18","c":"dir","s":"jo","det":"Formulário do site","val":0.0},{"d":"2026-09-16","c":"dir","s":"nq","det":"Formulário do site","val":0.0},{"d":"2026-09-09","c":"meta","s":"nq","det":"Meta Ads · AD 03","val":0.0},{"d":"2026-09-08","c":"meta","s":"nq","det":"Meta Ads · Vídeo 01","val":0.0},{"d":"2026-09-08","c":"dir","s":"sd","det":"Formulário do site","val":0.0},{"d":"2026-09-08","c":"meta","s":"jo","det":"Meta Ads · AD 01","val":0.0},{"d":"2026-09-07","c":"dir","s":"nq","det":"Formulário do site","val":0.0},{"d":"2026-09-04","c":"meta","s":"jo","det":"Meta Ads · AD 01","val":0.0},{"d":"2026-09-03","c":"meta","s":"jo","det":"Meta Ads · AD 01","val":0.0},{"d":"2026-09-03","c":"meta","s":"jo","det":"Meta Ads · AD 01","val":0.0},{"d":"2026-09-01","c":"meta","s":"nq","det":"Meta Ads · AD 03","val":0.0},{"d":"2026-09-01","c":"meta","s":"jo","det":"Meta Ads · AD 01","val":0.0},{"d":"2026-09-01","c":"dir","s":"jo","det":"Formulário do site","val":0.0},{"d":"2026-09-01","c":"meta","s":"jo","det":"Meta Ads · AD 03","val":0.0},{"d":"2026-08-31","c":"meta","s":"jo","det":"Meta Ads","val":0.0},{"d":"2026-08-29","c":"site","s":"nq","det":"Formulário do site, origem não registrada","val":0.0},{"d":"2026-08-27","c":"site","s":"nq","det":"Formulário do site, origem não registrada","val":0.0},{"d":"2026-08-26","c":"meta","s":"jo","det":"Meta Ads","val":0.0},{"d":"2026-08-25","c":"meta","s":"jo","det":"Meta Ads","val":0.0},{"d":"2026-08-24","c":"site","s":"jo","det":"Formulário do site, origem não registrada","val":0.0},{"d":"2026-08-24","c":"meta","s":"jo","det":"Meta Ads","val":0.0},{"d":"2026-08-23","c":"meta","s":"jo","det":"Meta Ads","val":0.0},{"d":"2026-08-21","c":"meta","s":"jo","det":"Meta Ads","val":0.0},{"d":"2026-08-19","c":"meta","s":"jo","det":"Meta Ads","val":0.0},{"d":"2026-08-18","c":"meta","s":"jo","det":"Meta Ads","val":0.0},{"d":"2026-08-16","c":"site","s":"jo","det":"Formulário do site, origem não registrada","val":0.0},{"d":"2026-08-14","c":"meta","s":"jo","det":"Meta Ads","val":0.0},{"d":"2026-08-13","c":"meta","s":"jo","det":"Meta Ads","val":0.0},{"d":"2026-08-13","c":"meta","s":"jo","det":"Meta Ads","val":0.0},{"d":"2026-08-12","c":"meta","s":"jo","det":"Meta Ads","val":0.0},{"d":"2026-08-12","c":"site","s":"ps","det":"Formulário do site, origem não registrada","val":0.0},{"d":"2026-08-12","c":"meta","s":"nq","det":"Meta Ads","val":0.0},{"d":"2026-08-12","c":"site","s":"nq","det":"Formulário do site, origem não registrada","val":0.0},{"d":"2026-08-12","c":"meta","s":"nq","det":"Meta Ads","val":0.0},{"d":"2026-08-11","c":"meta","s":"nq","det":"Meta Ads","val":0.0},{"d":"2026-08-11","c":"meta","s":"nq","det":"Meta Ads","val":0.0},{"d":"2026-08-10","c":"job","s":"nq","det":"Formulário de vaga","val":0.0},{"d":"2026-08-04","c":"site","s":"nq","det":"Landing page principal","val":0.0},{"d":"2026-07-30","c":"site","s":"nq","det":"Landing page principal","val":0.0},{"d":"2026-07-30","c":"site","s":"nq","det":"Landing page principal","val":0.0},{"d":"2026-07-28","c":"sem","s":"nq","det":"Sem origem registrada","val":0.0},{"d":"2026-07-26","c":"site","s":"nq","det":"Landing page principal","val":0.0},{"d":"2026-07-25","c":"site","s":"nq","det":"Landing page principal","val":0.0},{"d":"2026-07-22","c":"site","s":"nq","det":"Landing page principal","val":0.0},{"d":"2026-07-20","c":"site","s":"nq","det":"Landing page principal","val":0.0},{"d":"2026-07-18","c":"site","s":"nq","det":"Landing page principal","val":0.0},{"d":"2026-07-17","c":"site","s":"nq","det":"Landing page principal","val":0.0},{"d":"2026-06-04","c":"site","s":"nq","det":"Landing page principal","val":0.0},{"d":"2026-05-31","c":"site","s":"nq","det":"Landing page principal","val":0.0},{"d":"2026-05-15","c":"site","s":"nq","det":"Formulário do site (Form 4)","val":0.0},{"d":"2026-05-14","c":"site","s":"cq","det":"Formulário do site (Form 4)","val":0.0},{"d":"2026-05-11","c":"site","s":"jo","det":"Formulário do site (Form 4)","val":0.0},{"d":"2026-05-03","c":"job","s":"jo","det":"Formulário de vaga","val":0.0},{"d":"2026-04-27","c":"sem","s":"nq","det":"Sem origem registrada","val":0.0},{"d":"2026-04-22","c":"job","s":"nq","det":"Formulário de vaga","val":0.0},{"d":"2026-04-22","c":"job","s":"nq","det":"Formulário de vaga","val":0.0},{"d":"2026-04-21","c":"job","s":"nq","det":"Formulário de vaga","val":0.0},{"d":"2026-04-19","c":"site","s":"nq","det":"Formulário do site (Form 4)","val":0.0},{"d":"2026-04-19","c":"job","s":"nq","det":"Formulário de vaga","val":0.0},{"d":"2026-04-18","c":"job","s":"jo","det":"Formulário de vaga","val":0.0},{"d":"2026-04-15","c":"sem","s":"sd","det":"Sem origem registrada","val":110.0},{"d":"2026-04-07","c":"sem","s":"jo","det":"Sem origem registrada","val":0.0},{"d":"2026-03-19","c":"site","s":"jo","det":"Formulário do site (Form 4)","val":0.0},{"d":"2026-03-18","c":"sem","s":"nq","det":"Sem origem registrada","val":0.0},{"d":"2026-03-04","c":"sem","s":"nq","det":"Sem origem registrada","val":0.0},{"d":"2026-01-27","c":"site","s":"nq","det":"Formulário do site (Form 4)","val":0.0},{"d":"2026-01-27","c":"site","s":"jo","det":"Formulário do site (Form 4)","val":0.0},{"d":"2026-01-22","c":"ia","s":"sd","det":"ChatGPT, busca feita em Londres","val":2200.0,"rec":true},{"d":"2026-01-20","c":"job","s":"nq","det":"Formulário de vaga","val":0.0},{"d":"2026-01-19","c":"job","s":"nq","det":"Formulário de vaga","val":0.0},{"d":"2026-01-15","c":"job","s":"nq","det":"Formulário de vaga","val":0.0},{"d":"2026-01-09","c":"job","s":"nq","det":"Formulário de vaga","val":0.0},{"d":"2026-01-01","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-12-30","c":"sem","s":"nq","det":"Sem origem registrada","val":0.0},{"d":"2025-12-29","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-12-26","c":"job","s":"nq","det":"Formulário de vaga","val":0.0},{"d":"2025-12-26","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-12-24","c":"job","s":"nq","det":"Formulário de vaga","val":0.0},{"d":"2025-12-23","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-12-17","c":"job","s":"nq","det":"Formulário de vaga","val":0.0},{"d":"2025-12-16","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-12-15","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-12-10","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-12-09","c":"job","s":"nq","det":"Formulário de vaga","val":0.0},{"d":"2025-12-08","c":"sem","s":"nq","det":"Sem origem registrada","val":0.0},{"d":"2025-12-02","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-11-27","c":"sem","s":"nq","det":"Sem origem registrada","val":0.0},{"d":"2025-11-26","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-11-18","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-11-17","c":"sem","s":"nq","det":"Sem origem registrada","val":0.0},{"d":"2025-11-17","c":"job","s":"nq","det":"Formulário de vaga","val":0.0},{"d":"2025-11-17","c":"sem","s":"nq","det":"Sem origem registrada","val":0.0},{"d":"2025-11-13","c":"job","s":"nq","det":"Formulário de vaga","val":0.0},{"d":"2025-11-09","c":"job","s":"nq","det":"Formulário de vaga","val":0.0},{"d":"2025-11-04","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-11-03","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-11-03","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-11-03","c":"job","s":"nq","det":"Formulário de vaga","val":0.0},{"d":"2025-11-03","c":"sem","s":"nq","det":"Sem origem registrada","val":0.0},{"d":"2025-11-03","c":"job","s":"nq","det":"Formulário de vaga","val":0.0},{"d":"2025-10-31","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-10-31","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-10-31","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-10-31","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-10-30","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-10-30","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-10-30","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-10-30","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-10-30","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-10-30","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-10-29","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-10-29","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-10-29","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-10-28","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-10-27","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-10-24","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-10-24","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-10-24","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-10-23","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-10-23","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-10-22","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-10-22","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-10-22","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-10-21","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-10-21","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-10-20","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-10-20","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-10-20","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-10-17","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-10-17","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-10-17","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-10-17","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-10-15","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-10-15","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-10-15","c":"gads","s":"nq","det":"Origem v4google no CRM","val":0.0},{"d":"2025-10-07","c":"sem","s":"nq","det":"Sem origem registrada","val":0.0},{"d":"2025-10-07","c":"sem","s":"nq","det":"Sem origem registrada","val":0.0},{"d":"2025-10-03","c":"sem","s":"nq","det":"Sem origem registrada","val":0.0},{"d":"2025-10-03","c":"sem","s":"nq","det":"Sem origem registrada","val":0.0},{"d":"2025-10-03","c":"sem","s":"nq","det":"Sem origem registrada","val":0.0},{"d":"2025-10-02","c":"sem","s":"nq","det":"Sem origem registrada","val":0.0},{"d":"2025-10-02","c":"sem","s":"ps","det":"Sem origem registrada","val":1200.0},{"d":"2025-09-26","c":"sem","s":"nq","det":"Sem origem registrada","val":0.0}]};
+  var NAME={bing:'Bing Ads',org:'Busca orgânica',meta:'Meta e redes',dir:'Direto',ia:'IA (ChatGPT)',out:'Outros (referrals)',gads:'Google (v4google)',site:'Site (sem origem)',job:'Formulário de vaga',sem:'Sem origem'};
+  var COL={bing:'#C9A96E',org:'#34D399',meta:'#F0616A',dir:'#8D877B',ia:'#EADFC2',out:'#7A7366',gads:'#6EA8FE',site:'#D08A55',job:'#9C8CC0',sem:'#4F4A40'};
+  var ORDER=['bing','org','meta','dir','ia','out','gads','site','job','sem'];
+  var GAC=['bing','org','meta','dir','ia','out'];
+  var MS=['2026-07','2026-08','2026-09','2026-10','2026-11'];
+  var ML={'2026-07':'Jul','2026-08':'Ago','2026-09':'Set','2026-10':'Out','2026-11':'Nov*'};
+  var SG={ic:'Initial Contact',cq:'Consultation & Quote',ps:'Proposal Sent',sd:'Service Delivery',nq:'Not Qualified',jo:'Jobs Opening'};
+  var ACT=['ic','cq','ps','sd'];
+  var PS={s:'2026-09-01',a:'2026-07-01'};
+  var S={c:'all',p:'a',all:false};
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  var mlist=function(){return S.p==='s'?MS.slice(2):MS};
+  var chs=function(){return S.c==='all'?ORDER:[S.c]};
+  var f=function(n){return n.toLocaleString('pt-BR')};
+  var pc=function(a,b){return b>0?(a/b*100).toFixed(1).replace('.',',').replace(/,0$/,'')+'%':'—'};
+  function users(cs,ms){var t=0;ms.forEach(function(m){cs.forEach(function(c){var d=(D.ga[m]||{})[c];if(d)t+=d.u})});return t}
+  function wavg(cs,ms,k){var n=0,t=0;ms.forEach(function(m){cs.forEach(function(c){var d=(D.ga[m]||{})[c];if(d){n+=d.u;t+=d[k]*d.u}})});return n?t/n:0}
+  function leadsAll(cs){return D.leads.filter(function(l){return cs.indexOf(l.c)>-1})}
+  function leadsOf(cs){return leadsAll(cs).filter(function(l){return l.d>=PS[S.p]})}
+  function cnt(ls,st){return ls.filter(function(l){return st.indexOf(l.s)>-1}).length}
+  function dot(c){return '<span class="dx-dot" style="background:'+COL[c]+'"></span>'}
+
+  var EXTRA={
+    bing:'As duas mais recentes são do Ad Group 2 (Office), buscas “office cleaning”, e estão em Initial Contact.',
+    org:'O volume é pequeno (16 visitantes em novembro), mas com 33 s de engajamento e 0,87 sessão engajada por visitante, bem acima do Bing (22 s e 0,47).',
+    meta:'Volume sem qualificação: o Meta trouxe sobretudo quem buscava vaga.',
+    dir:'Em novembro o Direto passou de 470 visitantes com 2 s de engajamento: padrão de acesso automatizado, que vamos filtrar.',
+    ia:'7 visitantes do ChatGPT em novembro, com 130 s de engajamento, o maior do site. O canal é pequeno, mas o maior contrato do histórico (US$ 2.200 recorrente, jan/2026) veio dele. Por isso o ChatGPT Ads entra como teste com teto.',
+    out:'Ferramentas da equipe (Tag Assistant, Ekyte, Lovable, GoHighLevel) e referrals pequenos.',
+    site:'Antes de 01/09 o CRM não gravava a origem da sessão: parte delas pode ter vindo de Bing, orgânico ou direto.',
+    job:'Envios do formulário de vaga, fora do funil comercial.',
+    sem:'Oportunidades sem origem registrada no CRM.'
+  };
+
+  function funnel(){
+    var cs=chs(),ms=mlist(),ls=leadsOf(cs);
+    var u=users(cs,ms),l=ls.length,c=cnt(ls,ACT),p=cnt(ls,['ps','sd']),s=cnt(ls,['sd']);
+    var vals=[u,l,c,p,s],w=[100,76,58,42,30];
+    vals.forEach(function(v,i){
+      var b=$('#fb'+i);b.textContent=f(v);b.style.width=w[i]+'%';
+      b.classList.toggle('open',v===0);
+      if(i>=2)b.classList.toggle('gold',v>0);
+    });
+    var per={s:'Desde 01/09',a:'De 01/07 a 17/11'}[S.p];
+    var noGA=GAC.indexOf(S.c)<0&&S.c!=='all';
+    var t=[
+      [noGA?'Fora do Analytics':'Usuários no Analytics',noGA?'Esta origem não gera visita rastreável':per],
+      noGA||S.c==='out'?['—','Origem fora do Analytics']:
+        S.c==='meta'?['Origem Facebook no CRM','Taxa por visitante não se aplica']:
+        [pc(l,u)+' dos visitantes',S.c==='all'?'Inclui oportunidades sem visita no Analytics':'Formulário do site → GoHighLevel'],
+      [l?pc(c,l)+' das oportunidades':'—','Initial Contact, Consultation & Quote, Proposal Sent ou Service Delivery'],
+      [l?pc(p,l)+' das oportunidades':'—','Proposal Sent ou além'],
+      [l?pc(s,l)+' das oportunidades':'—','Service Delivery']
+    ];
+    t.forEach(function(x,i){$('#fr'+i+'b').textContent=x[0];$('#fr'+i+'s').textContent=x[1]});
+    var rd,from=S.p==='a'?'01/07':'01/09',la=cnt(ls,ACT),ls_=cnt(ls,['sd']);
+    if(S.c==='all'){rd='De '+from+' a 17/11 foram <b>'+l+' oportunidades</b>, '+la+' ativas e '+ls_+' em Service Delivery. Meta somou '+leadsOf(['meta']).length+' e nenhuma passou da triagem. O Bing tem '+cnt(leadsOf(['bing']),ACT)+' de '+leadsOf(['bing']).length+' ativas.'}
+    else{rd='<b>'+l+(l===1?' oportunidade':' oportunidades')+', '+la+(la===1?' ativa':' ativas')+'</b>'+(ls_?', '+ls_+' em Service Delivery':'')+'. '+EXTRA[S.c]}
+    if(S.p==='a'&&['bing','org','dir','ia','out','site'].indexOf(S.c)>-1)rd+='<span class="dx-warn">Antes de 01/09 o CRM não gravava a origem da sessão: as oportunidades de jul e ago aparecem em “Site (sem origem)”, então a taxa deste canal fica subestimada. Para comparar canal a canal, use “Desde 01/09”.</span>';
+    $('#fread').innerHTML=rd;
+    var when={s:' desde 01/09/2026',a:' de 01/07 a 17/11'}[S.p];
+    $('#fc1').innerHTML='<div class="v">'+f(l)+'</div><div class="t">'+(l===1?'oportunidade':'oportunidades')+' no GoHighLevel'+when+(S.c==='all'?'':', em '+NAME[S.c])+'.</div>';
+    $('#fc2').innerHTML='<div class="v">'+c+'<small> de '+l+'</small></div><div class="t">'+(l?'seguem ativas no funil. As demais saíram em Not Qualified ou Jobs Opening.':'Sem oportunidade registrada neste canal e período.')+'</div>';
+  }
+
+  function quality(){
+    var ms=mlist(),h='<table><thead><tr><th>Canal</th><th>Visitantes</th><th>Engajamento médio</th><th>Sessões engajadas por visitante</th><th>Oportunidades</th><th>Ativas</th></tr></thead><tbody>';
+    ORDER.forEach(function(c){
+      var ls=leadsOf([c]),on=S.c===c,dim=S.c!=='all'&&!on,g=GAC.indexOf(c)>-1;
+      h+='<tr data-c="'+c+'" class="'+(on?'on ':'')+(dim?'dim':'')+'"><td>'+dot(c)+'<b>'+NAME[c]+'</b></td><td>'+(g?f(users([c],ms)):'—')+'</td><td>'+(g?Math.round(wavg([c],ms,'eng'))+' s':'—')+'</td><td>'+(g?wavg([c],ms,'es').toFixed(2).replace('.',','):'—')+'</td><td>'+ls.length+'</td><td>'+cnt(ls,ACT)+'</td></tr>';
+    });
+    var all=leadsOf(ORDER);
+    h+='<tr class="tt"><td>Total</td><td>'+f(users(GAC,ms))+'</td><td>'+Math.round(wavg(GAC,ms,'eng'))+' s</td><td>'+wavg(GAC,ms,'es').toFixed(2).replace('.',',')+'</td><td>'+all.length+'</td><td>'+cnt(all,ACT)+'</td></tr></tbody></table>';
+    $('#qtb').innerHTML=h;
+    $$('#qtb tbody tr[data-c]').forEach(function(tr){tr.addEventListener('click',function(){set({c:S.c===tr.dataset.c?'all':tr.dataset.c})})});
+  }
+
+  function chartA(){
+    var cs=S.c==='all'?GAC:[S.c],tot=MS.map(function(m){return users(cs,[m])}),mx=Math.max.apply(null,tot),H=190;
+    if(!mx){$('#mcA').innerHTML='<p style="color:#9F998C;font-size:14px;align-self:center">Esta origem não gera visitas rastreáveis no Analytics.</p>';$('#legA').innerHTML='';return}
+    $('#mcA').innerHTML=MS.map(function(m,i){
+      var seg=cs.slice().reverse().map(function(c){var v=users([c],[m]);return v?'<span style="height:'+Math.max(2,v/mx*H)+'px;background:'+COL[c]+'" title="'+NAME[c]+': '+v+'"></span>':''}).join('');
+      return '<div class="dx-bc"><div class="dx-t">'+f(tot[i])+'</div><div class="dx-k">'+seg+'</div><div class="dx-m">'+ML[m]+'</div></div>';
+    }).join('');
+    $('#legA').innerHTML=cs.map(function(c){return '<span><i style="background:'+COL[c]+'"></i>'+NAME[c]+'</span>'}).join('');
+  }
+  var GCO={com:'#C9A96E',nq:'#7C766A',jo:'#C0505A'};
+  var MN=['','Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+  function chartB(){
+    var ls=leadsOf(chs()),H=190,bym={},MON=mlist();
+    ls.forEach(function(l){var m=l.d.slice(0,7);(bym[m]=bym[m]||[]).push(l)});
+    var mx=Math.max.apply(null,MON.map(function(m){return (bym[m]||[]).length}))||1;
+    $('#mcB').innerHTML=MON.map(function(m){
+      var a=bym[m]||[],mm=+m.slice(5),lab=ML[m];
+      var g={com:cnt(a,ACT),nq:cnt(a,['nq']),jo:cnt(a,['jo'])};
+      var seg=['jo','nq','com'].map(function(k){return g[k]?'<span style="height:'+Math.max(3,g[k]/mx*H)+'px;background:'+GCO[k]+'" title="'+g[k]+'"></span>':''}).join('');
+      return '<div class="dx-bc"><div class="dx-t">'+(a.length||'')+'</div><div class="dx-k">'+seg+'</div><div class="dx-m">'+lab+'</div></div>';
+    }).join('');
+    $('#legB').innerHTML='<span><i style="background:'+GCO.com+'"></i>Ativas</span><span><i style="background:'+GCO.nq+'"></i>Not Qualified</span><span><i style="background:'+GCO.jo+'"></i>Jobs Opening</span>';
+  }
+
+  function matrix(){
+    var st=['ic','cq','ps','sd','nq','jo'],ab=['IC','C&Q','PS','SD','NQ','JO'],h='<div></div>';
+    st.forEach(function(s,i){h+='<div class="dx-mh'+(i<4?' g':'')+'"><span class="l">'+SG[s]+'</span><span class="sh">'+ab[i]+'</span></div>'});
+    h+='<div class="dx-mh">Total</div>';
+    var mxN=1;ORDER.forEach(function(c){var ls=leadsOf([c]);st.forEach(function(s){mxN=Math.max(mxN,cnt(ls,[s]))})});
+    ORDER.filter(function(c){return leadsOf([c]).length>0}).forEach(function(c){
+      var ls=leadsOf([c]),dim=S.c!=='all'&&S.c!==c?' dim':'';
+      h+='<div class="dx-ml'+dim+'">'+dot(c)+NAME[c]+'</div>';
+      st.forEach(function(s,i){
+        var n=cnt(ls,[s]),a=n?(0.22+0.78*Math.sqrt(n/mxN)):0;
+        var bg=n?(i<4?'rgba(201,169,110,'+a+')':'rgba(192,80,90,'+a*0.9+')'):'rgba(255,255,255,.03)';
+        h+='<div class="dx-mc'+(n?'':' z')+dim+'" style="background:'+bg+(n&&i<4?';color:#1A1405':'')+'">'+(n||'0')+'</div>';
+      });
+      h+='<div class="dx-mt'+dim+'">'+ls.length+'</div>';
+    });
+    $('#mx').innerHTML=h;
+  }
+
+  function table(){
+    var ls=leadsOf(chs()),lim=S.all?ls.length:8,more=$('#lmore');
+    $('#lcount').textContent=ls.length+(ls.length===1?' oportunidade':' oportunidades');
+    $('#ltb').classList.toggle('open',S.all);
+    $('#ltb').innerHTML=ls.slice(0,lim).map(function(l){
+      var d=l.d.slice(8,10)+'/'+l.d.slice(5,7)+'/'+l.d.slice(2,4);
+      return '<div class="dx-lr"><span class="d">'+d+'</span><span class="o">'+dot(l.c)+NAME[l.c]+'</span><span class="det">'+l.det+(l.val?' · <b>US$ '+f(l.val)+'</b>':'')+'</span><span class="dx-st '+l.s+'">'+SG[l.s]+'</span></div>';
+    }).join('')||'<div class="dx-lr"><span class="det" style="grid-column:1/-1">Nenhuma oportunidade registrada neste canal.</span></div>';
+    more.hidden=ls.length<=8;more.textContent=S.all?'Mostrar menos':'Ver todas as '+ls.length;
+  }
+
+  function chips(again){
+    var ms=mlist(),opts=[['all','Todos os canais']].concat(ORDER.filter(function(c){return users([c],ms)>0||leadsOf([c]).length>0}).map(function(c){return [c,NAME[c]]}));
+    if(S.c!=='all'&&!opts.some(function(o){return o[0]===S.c}))S.c='all';
+    $$('[data-dx]').forEach(function(el){
+      el.innerHTML=opts.map(function(o){return '<button type="button" class="dx-chip" data-c="'+o[0]+'" aria-pressed="'+(S.c===o[0])+'">'+(o[0]==='all'?'':'<i style="background:'+COL[o[0]]+'"></i>')+o[1]+'</button>'}).join('');
+      $$('.dx-chip',el).forEach(function(b){b.addEventListener('click',function(){set({c:b.dataset.c})})});
+    });
+    if(!again)$$('[data-per]').forEach(function(el){
+      $$('button',el).forEach(function(b){b.addEventListener('click',function(){set({p:b.dataset.p})})});
+    });
+  }
+  function paint(){
+    if(paint.p!==S.p){paint.p=S.p;chips(true)}
+    $$('.dx-chip').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.c===S.c))});
+    $$('[data-per] button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.p===S.p))});
+  }
+  function set(o){for(var k in o)S[k]=o[k];S.all=false;render()}
+  function cards(){
+    var all=leadsOf(ORDER),mt=leadsOf(['meta']),bg=leadsOf(['bing']);
+    $('#lc1').innerHTML='<div class="v">'+cnt(mt,ACT)+'<small> de '+mt.length+'</small></div><p>oportunidades do Meta chegaram a um estágio ativo. Eram pessoas procurando vaga ou fora do perfil.</p>';
+    $('#lc2').innerHTML='<div class="v">'+cnt(bg,ACT)+'<small> de '+bg.length+'</small></div><p>oportunidades do Bing seguem ativas. Uma já está em Service Delivery, e as duas mais recentes são do Ad Group 2, Office.</p>';
+    var wv=all.filter(function(l){return l.val>0}).length;
+    $('#lc4').innerHTML='<div class="v">'+wv+'<small> de '+all.length+'</small></div><p>oportunidades têm valor no CRM neste período. Sem o valor, o CRM não mede receita.</p>';
+    var by=ORDER.filter(function(c){return cnt(leadsOf([c]),ACT)>0}).map(function(c){return NAME[c].toLowerCase()});
+    $('#st3').innerHTML='<b>'+cnt(all,ACT)+' de '+all.length+'</b><span>oportunidades do período seguem ativas, e nenhuma veio do Meta. As ativas vêm de: '+by.join(', ')+'.</span>';
+  }
+  function render(){paint();funnel();quality();chartA();chartB();matrix();table();cards()}
+  chips();render();
+  $('#lmore').addEventListener('click',function(){S.all=!S.all;table()});
+
+  /* ---------- simulador de investimento ---------- */
+  var SIM={ch:'bing',sc:'base',inv:400,cl:0.1,tk:0};
+  var CPC=2.11;
+  var money=function(n){return 'US$ '+Math.round(n).toLocaleString('pt-BR')};
+  var q=function(n){return (n<1?n.toFixed(2):n.toFixed(1)).replace('.',',')};
+  var pr=function(n){return (n*100).toFixed(1).replace('.',',').replace(/,0$/,'')+'%'};
+  function simRates(){
+    var bl=D.leads.filter(function(l){return l.c==='bing'}),all=D.leads.filter(function(l){return l.d>='2026-09-01'});
+    function nl(ms){return bl.filter(function(l){return ms.indexOf(l.d.slice(0,7))>-1}).length}
+    var m1=MS.slice(2),m2=MS.slice(3),m3=MS.slice(4);
+    var u1=users(['bing'],m1),u2=users(['bing'],m2),u3=users(['bing'],m3);
+    var aB=cnt(bl,ACT)/bl.length,aA=cnt(all,ACT)/all.length;
+    return {
+      cons:{r:nl(m1)/u1,a:aA,cap:'Bing desde 01/09 ('+nl(m1)+' oportunidades em '+u1+' visitantes, '+pr(nl(m1)/u1)+') e, depois do lead, a média de todos os canais no mesmo período ('+cnt(all,ACT)+' de '+all.length+' ativas).'},
+      base:{r:nl(m2)/u2,a:aB,cap:'Bing em out e nov ('+nl(m2)+' em '+u2+', '+pr(nl(m2)/u2)+') e as ativas do próprio Bing ('+cnt(bl,ACT)+' de '+bl.length+').'},
+      opt:{r:nl(m3)/u3,a:aB,cap:'Bing só em novembro ('+nl(m3)+' em '+u3+', '+pr(nl(m3)/u3)+') e as ativas do próprio Bing ('+cnt(bl,ACT)+' de '+bl.length+').'}
+    };
+  }
+  function row(n,v,c,qq){return '<div class="sim-row'+(qq?' q':'')+'"><span class="n">'+n+'</span><b>'+v+'</b><i>'+c+'</i></div>'}
+  function sim(){
+    var I=Math.max(0,SIM.inv||0),o=$('#simo'),isB=SIM.ch==='bing';
+    $('#sim-sc').style.display=isB?'':'none';$('#sim-cl').style.display=isB?'':'none';
+    $$('[data-sg]').forEach(function(g){var k=g.dataset.sg;$$('.sim-chip',g).forEach(function(b){b.setAttribute('aria-pressed',String(String(SIM[k])===b.dataset.v))})});
+    if(document.activeElement!==$('#siminv'))$('#siminv').value=I;
+    if(!isB){
+      o.innerHTML='<div class="sim-msg"><b>O ChatGPT Ads não tem histórico de conversão na conta</b>, então não projetamos. O que decide é o gate: pausa em US$ 75 sem clique qualificado e teto de US$ 100 no piloto.</div>'+
+        row('Investimento do piloto',money(100),'Teto de US$ 100; pausa em US$ 75 sem clique qualificado')+row('Oportunidades','?','Sem base para estimar')+row('Contratos','?','Sem base para estimar')+
+        '<div class="sim-r"><div><span class="k">ROAS · 12 meses</span><b>?</b><small>Em aberto até a call.</small></div><div><span class="k">Ticket de empate</span><b>?</b><small>Depende de uma taxa que ainda não existe.</small></div></div>';
+      return;
+    }
+    var R=simRates()[SIM.sc];$('#simcap').textContent=R.cap;
+    var clicks=I/CPC,leads=clicks*R.r,act=leads*R.a,ct=act*SIM.cl;
+    var cost=function(n){return n>0?money(I/n):'—'};
+    var rev=ct*(SIM.tk||0)*12,roas=I>0?rev/I:0;
+    o.innerHTML=
+      row('Visitantes pagos',f(Math.round(clicks)),'US$ 2,11 por clique, do export do Bing')+
+      row('Oportunidades',q(leads),cost(leads)+' por oportunidade')+
+      row('Ativas no funil',q(act),cost(act)+' por oportunidade ativa')+
+      row('Contratos',q(ct),cost(ct)+' por contrato, só mídia',true)+
+      '<div class="sim-r"><div><span class="k">ROAS · 12 meses</span><b>'+(SIM.tk>0&&I>0?roas.toFixed(1).replace('.',',')+'×':'?')+'</b><small>'+(SIM.tk>0?'Receita esperada de 12 meses: '+money(rev)+'.':'Receita de 12 meses ÷ investimento. Fica em aberto até o ticket ser validado na call.')+'</small></div>'+
+      '<div><span class="k">Ticket de empate</span><b>'+(ct>0?money(I/(ct*12)):'—')+'<span style="font-size:.4em;letter-spacing:0;color:#B9B3A6">/mês</span></b><small>Quanto cada contrato precisa valer por mês para a receita de 12 meses cobrir só a mídia.</small></div></div>'+
+      '<p class="sim-fine">Valores esperados, em frações: não são resultado garantido. Fora da conta: fee V4, margem e custo operacional. A amostra é de 4 oportunidades do Bing.</p>';
+  }
+  $$('[data-sg]').forEach(function(g){$$('.sim-chip',g).forEach(function(b){b.addEventListener('click',function(){var k=g.dataset.sg;SIM[k]=(k==='ch'||k==='sc')?b.dataset.v:+b.dataset.v;sim()})})});
+  $('#siminv').addEventListener('input',function(e){SIM.inv=+e.target.value;sim()});
+  $('#simtk').addEventListener('input',function(e){SIM.tk=+e.target.value;sim()});
+  $('#simuse').addEventListener('click',function(){SIM.tk=2200;$('#simtk').value=2200;sim()});
+  sim();
+
+  /* ---------- valor gerado pelas oportunidades (histórico completo, não segue o seletor) ---------- */
+  function valor(){
+    var vm=['2026-01','2026-02','2026-03','2026-04','2026-05','2026-06','2026-07','2026-08','2026-09','2026-10','2026-11'];
+    var VL=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov*'];
+    var won=D.leads.filter(function(l){return l.s==='sd'&&l.val>0});
+    var open=D.leads.filter(function(l){return l.s==='ps'&&l.val>0});
+    var cr=0,co=0,rows=vm.map(function(m,i){
+      var addR=0,addO=0;
+      won.forEach(function(l){
+        var em=l.d.slice(0,7);
+        if(l.rec){if(m>em)addR+=l.val}else if(em===m)addO+=l.val;
+      });
+      cr+=addR;co+=addO;return {m:m,l:VL[i],r:cr,o:co,add:addR+addO,pt:addO};
+    });
+    var last=rows[rows.length-1],mrr=won.filter(function(l){return l.rec}).reduce(function(a,l){return a+l.val},0);
+    var oneT=won.filter(function(l){return !l.rec}).reduce(function(a,l){return a+l.val},0);
+    var abertos=open.reduce(function(a,l){return a+l.val},0);
+    var semVal=D.leads.filter(function(l){return l.s==='sd'&&!l.val}).length;
+    $('#dvs').innerHTML=
+      '<div class="dv-st hi"><span class="k">Gerado até nov/26</span><b>'+money(last.r+last.o)+'</b><p>'+money(last.r)+' recorrente + '+money(last.o)+' pontual</p></div>'+
+      '<div class="dv-st"><span class="k">Recorrente · MRR atual</span><b>'+money(mrr)+'<small>/mês</small></b><p>'+won.filter(function(l){return l.rec}).length+' contrato, contado desde o mês seguinte à entrada (fev/2026)</p></div>'+
+      '<div class="dv-st"><span class="k">Pontual · uma vez</span><b>'+money(oneT)+'</b><p>'+won.filter(function(l){return !l.rec}).length+' serviço único em Service Delivery (abr/2026)</p></div>'+
+      '<div class="dv-st open"><span class="k">Em proposta · ainda não realizado</span><b>'+money(abertos)+'</b><p>'+open.length+' oportunidade em Proposal Sent (out/2025). Fora do total gerado.</p></div>';
+    var mx=last.r+last.o||1,H=205;
+    $('#dvc').innerHTML=rows.map(function(x,i){
+      var tag=i===0?'<em>entrada no funil</em>':x.pt?'<em>+'+money(x.pt)+' pontual</em>':i===1?'<em>recorrência começa</em>':'';
+      return '<div class="dx-bc"><div class="dx-t">'+((x.r+x.o)?(((x.r+x.o)/1000).toFixed(1).replace('.',',')+' mil'):'')+'</div><div class="dx-k">'+(x.o?'<span style="height:'+Math.max(3,x.o/mx*H)+'px;background:#EADFC2" title="Pontual"></span>':'')+(x.r?'<span style="height:'+Math.max(3,x.r/mx*H)+'px;background:#C9A96E" title="Recorrente"></span>':'')+'</div><div class="dx-m">'+x.l+tag+'</div></div>';
+    }).join('');
+    $('#dvl').innerHTML='<span><i style="background:#C9A96E"></i>Recorrente: soma todo mês</span><span><i style="background:#EADFC2"></i>Pontual: soma uma vez</span>';
+    $('#dvn').textContent='Valor registrado no CRM e informado pelo time, em dólares: não é receita líquida, sem margem nem custos. Assume recorrência mensal a partir do mês seguinte à entrada e contrato ainda ativo, a confirmar com o cliente. '+(semVal?semVal+' oportunidades em Service Delivery (set e out/2026, uma delas do Bing) ainda não têm valor lançado: quando entrarem, este total sobe. ':'')+'Nov* em curso.';
+  }
+  valor();
+  /* cada grade de mapa anima célula a célula */
+  document.querySelectorAll('.hm').forEach(function(g){[].slice.call(g.children).forEach(function(c,i){c.style.transitionDelay=(i*14)+'ms'})});
+})();
+</script>
+</body>
+</html>
